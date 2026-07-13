@@ -1,0 +1,303 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={FA26 Transfer Credit and GPA by Admission Type},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{FA26 Transfer Credit and GPA by Admission Type}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{source data: FA26 Honors College Enroll Acad.
+Profile-2026-06-24-10-53-43.xlsx}
+\author{}
+\date{2026-06-26}
+
+\begin{document}
+\maketitle
+
+
+\begin{itemize}
+  \item \textbf{Direct Admission (Y) Criteria:} Direct admission (Y) status met concurrent conditions:
+  \begin{itemize}
+    \item \textbf{Institutional Status:} Incoming Old Dominion University student.
+    \item \textbf{Scholarship Requirement:} Recipient of one of the following awards:
+    \begin{itemize}
+      \item Dominion Award
+      \item ODU Monarch / ODU Presidential
+      \item Leo Monarch / Leo Presidential / Leo Crown
+      \item Transfer Presidential
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+
+\begin{minipage}{0.50\linewidth}
+
+\begin{tabu} to \linewidth {>{\centering}X>{\centering}X>{\centering}X}
+
+\textbf{Direct Admit} & \textbf{Credit Range} & \textbf{Student Count}\\
+\midrule
+Y & 0 & 487\\
+ & 1-15 & 84\\
+ & 16-30 & 56\\
+ & 31-45 & 9\\
+ & 46-60 & 19\\
+ & 61-75 & 18\\
+ & 76-90 & \vphantom{1} 1\\
+N & 0 & 8\\
+ & 1-15 & 8\\
+ & 16-30 & 0\\
+ & 31-45 & 1\\
+ & 46-60 & 3\\
+ & 61-75 & 0\\
+\multirow{-6}{*}{\centering\arraybackslash } & 76-90 & 1\\
+
+\end{tabu}
+
+\end{minipage}%
+
+\caption{\label{fig-layouts}\includegraphics[width=\textwidth]{plots/credit_histogram_side_by_side.pdf}}
+
+\end{figure}%
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1024}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0315}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0945}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0866}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1417}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1339}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1024}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1496}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1575}}@{}}
+\caption{High School (HS) and Transfer GPA for direct admit and
+non-direct admit students}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Direct Admit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean HS GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Min HS GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean Transfer GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Min Transfer GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HS below 3.7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Transfer below 3.7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Transfer below 3.25
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Direct Admit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean HS GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Min HS GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean Transfer GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Min Transfer GPA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HS below 3.7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Transfer below 3.7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Transfer below 3.25
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+N & 36 & 3.918387 & 3.03 & 3.518461 & 1.57 & 8 & 5 & 3 \\
+Y & 675 & 4.030653 & 3.56 & 3.629892 & 1.50 & 1 & 78 & 32 \\
+\end{longtable}
+
+\vspace{20pt}
+
+\noindent
+
+\begin{itemize}
+  \item \textbf{Transfer GPA Basis:} Calculations are determined by the number of credits transferred, rather than the total cumulative credits completed at previous institutions.
+  \item \textbf{Timeline Overlap:} Most/many transfer GPAs were finalized during the Spring 2026 term, occurring \textit{after} scholarship offers and direct admission decisions had already been extended.
+\end{itemize}
+
+
+
+
+\end{document}

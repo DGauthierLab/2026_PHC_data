@@ -1,0 +1,170 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{array}
+\usepackage{float}
+\usepackage{capt-of}
+\usepackage{booktabs}
+\raggedbottom
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={FA26 Transfer Credit and GPA by Admission Type},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{FA26 Transfer Credit and GPA by Admission Type}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{source data: FA26 Honors College Enroll Acad.
+Profile-2026-06-24-10-53-43.xlsx}
+\author{}
+\date{\vspace{-2.5em}2026-06-26}
+
+\begin{document}
+\maketitle
+
+\begin{itemize}
+    \item \textbf{Direct Admission (Y) Criteria:} Direct admission (Y) status met concurrent conditions:
+    \begin{itemize}
+        \item \textbf{Institutional Status:} Incoming Old Dominion University student.
+        \item \textbf{Scholarship Requirement:} Recipient of one of the following awards:
+        \begin{itemize}
+            \item Dominion Award
+            \item ODU Monarch / ODU Presidential
+            \item Leo Monarch / Leo Presidential / Leo Crown
+            \item Transfer Presidential
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.52\textwidth}  % Increased table width from 0.45 to 0.52
+    \centering
+    \captionof{table}{Frequency table for transfer credits. \protect\\Missing data removed.}
+    \vspace{5pt}
+
+\begin{tabular}{ccc}
+
+\textbf{Direct Admit} & \textbf{Credit Range} & \textbf{Student Count}\\
+\midrule
+Y & 0 & 487\\
+ & 1-15 & 84\\
+ & 16-30 & 56\\
+ & 31-45 & 9\\
+ & 46-60 & 19\\
+ & 61-75 & 18\\
+ & 76-90 & \vphantom{1} 1\\
+N & 0 & 8\\
+ & 1-15 & 8\\
+ & 16-30 & 0\\
+ & 31-45 & 1\\
+ & 46-60 & 3\\
+ & 61-75 & 0\\
+\multirow{-6}{*}{\centering\arraybackslash } & 76-90 & 1\\
+
+\end{tabular}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.45\textwidth}  % Decreased plot width from 0.52 to 0.45
+    \centering
+\includegraphics[width=\textwidth]{plots/credit_histogram_side_by_side.pdf}
+    \caption{Transfer credit histogram by admission status.  Missing data removed.}
+  \end{minipage}
+  \vspace{-10pt}
+\end{figure}
+\vspace{-10pt}
+\begin{table}[H]
+
+\caption{\label{tab:gpa summary}High School (HS) and Transfer GPA for direct admit and non-direct admit students}
+\centering
+\begin{tabular}[t]{>{\centering\arraybackslash}m{1.0cm}>{\centering\arraybackslash}m{1.0cm}>{\centering\arraybackslash}m{1.5cm}>{\centering\arraybackslash}m{1.5cm}>{\centering\arraybackslash}m{1.5cm}>{\centering\arraybackslash}m{1.5cm}>{\centering\arraybackslash}m{1.5cm}>{\centering\arraybackslash}m{1.5cm}>{\centering\arraybackslash}m{1.5cm}}
+
+\textbf{\makecell[c]{Direct\\Admit}} & \textbf{n} & \textbf{\makecell[c]{Mean HS\\GPA}} & \textbf{\makecell[c]{Min HS\\GPA}} & \textbf{\makecell[c]{Mean\\Transfer\\GPA}} & \textbf{\makecell[c]{Min\\Transfer\\GPA}} & \textbf{\makecell[c]{HS\\below\\3.7}} & \textbf{\makecell[c]{Transfer\\below\\3.7}} & \textbf{\makecell[c]{Transfer\\below\\3.25}}\\
+\midrule
+N & 36 & 3.918 & 3.03 & 3.518 & 1.57 & 8 & 5 & 3\\
+Y & 675 & 4.031 & 3.56 & 3.630 & 1.50 & 1 & 78 & 32\\
+
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Transfer GPA Basis:} Calculations are determined by the number of credits transferred, rather than the total cumulative credits completed at previous institutions.
+    \item \textbf{Timeline Overlap:} Most/many transfer GPAs were finalized during the Spring 2026 term, occurring \textit{after} scholarship offers and direct admission decisions had already been extended.
+\end{itemize}
+
+\end{document}

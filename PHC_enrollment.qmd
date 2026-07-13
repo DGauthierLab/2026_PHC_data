@@ -1,0 +1,208 @@
+---
+title: "FA26 Transfer Credit and GPA by Admission Type"
+subtitle: "source data: FA26 Honors College Enroll Acad. Profile-2026-06-24-10-53-43.xlsx"
+output:
+  rmarkdown::pdf_document:
+    keep_tex: true
+header-includes:
+  - \usepackage{array}
+  - \usepackage{float}
+  - \usepackage{capt-of}
+  - \usepackage{booktabs}
+  - \raggedbottom
+date: "2026-06-26"
+---
+
+```{r setup, include=FALSE}
+library(readxl)
+library(janitor)
+library(tidyverse)
+library(kableExtra)
+
+# dev="pdf" fixes the X11 warning by rendering in headless mode
+# fig.path strips the file spaces from the underlying folder name
+
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, dev = "pdf",
+  fig.path = "plots/")
+```
+```{r import }
+FA26_enroll <- read_excel("data/FA26 Honors College Enroll Acad. Profile-2026-06-24-10-53-43.xlsx", 
+    skip = 10)[-c(1:3),-c(1:2)] |>
+  clean_names()|> 
+  filter(!is.na(account_name))
+  
+```
+```{r wrangle}
+FA26_enroll_mod <- FA26_enroll |>
+  mutate(direct_admit = case_when(
+                            supplemental_app_type == "Current ODU Student" ~ "N",
+                            scholarship_name %in% 
+                              c("Dominion Award",
+                                "ODU Monarch",
+                                "ODU Presidential",
+                                "Leo Monarch",
+                                "Leo Presidential",
+                                "Transfer Presidential",
+                                "Leo Crown") ~ "Y",
+                            scholarship_name %in%
+                              c("Freshman Renewable Reign",
+                                "") ~ "N",
+                            is.na(scholarship_name) == "TRUE" ~"N"
+  ))
+```
+```{r calculate frequency table for transfer credits, echo = FALSE, message=FALSE, warning=FALSE,collapse = TRUE}
+
+
+breaks <- c(-1, 0, 15, 30, 45, 60, 75, 90)
+labels <- c("0", "1-15", "16-30", "31-45", "46-60", "61-75", "76-90")
+
+summary_direct <- FA26_enroll_mod |> 
+  group_by(direct_admit) |> 
+  filter(!is.na(salesforce_transfer_gpa_hours)) |>
+  mutate(credits = cut(salesforce_transfer_gpa_hours, breaks = breaks, labels = labels)) |> 
+  count(credits, name = "n_students") |>
+  ungroup() |> 
+  # 1. Force all combinations of Direct Admit and Credit Range to exist
+  # 2. Fill any missing combinations with an explicit 0 count
+  complete(direct_admit, credits, fill = list(n_students = 0)) |> 
+  mutate(direct_admit = as.character(direct_admit))
+
+summary_direct_cleanrows <- summary_direct |>
+  arrange(desc(direct_admit), credits) |> 
+  mutate(direct_admit = ifelse(duplicated(direct_admit), "", direct_admit))
+```
+\begin{itemize}
+    \item \textbf{Direct Admission (Y) Criteria:} Direct admission (Y) status met concurrent conditions:
+    \begin{itemize}
+        \item \textbf{Institutional Status:} Incoming Old Dominion University student.
+        \item \textbf{Scholarship Requirement:} Recipient of one of the following awards:
+        \begin{itemize}
+            \item Dominion Award
+            \item ODU Monarch / ODU Presidential
+            \item Leo Monarch / Leo Presidential / Leo Crown
+            \item Transfer Presidential
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.52\textwidth}  % Increased table width from 0.45 to 0.52
+    \centering
+    \captionof{table}{Frequency table for transfer credits. \protect\\Missing data removed.}
+    \vspace{5pt}
+```{r display frequency table side by side, echo=FALSE}
+knitr::kable(
+  summary_direct_cleanrows, 
+  format = "latex", 
+  digits = 3, 
+  align = "c", 
+  col.names = c("Direct Admit", "Credit Range", "Student Count"), 
+  booktabs = TRUE, 
+  escape = FALSE, 
+  toprule = "", 
+  midrule = "\\midrule", 
+  bottomrule = ""
+) |>
+  row_spec(0, bold = TRUE) |>
+  collapse_rows(columns = 1, latex_hline = "none", valign = "middle") # Merges the redundant Y/N cells
+```
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.45\textwidth}  % Decreased plot width from 0.52 to 0.45
+    \centering
+```{r credit histogram side by side, echo=FALSE, results='asis'}
+p <- summary_direct |> 
+  filter(!is.na(credits)) |> 
+  ggplot(aes(x = credits, y = n_students, group = direct_admit)) + 
+  geom_bar(aes(fill = direct_admit), stat = "identity", position = "dodge") + 
+  geom_text(aes(label = n_students), vjust = -0.5, position = position_dodge(width = 0.9), size = 3) + 
+  theme_classic() + 
+  theme( 
+    legend.position = "inside", 
+    legend.position.inside = c(0.85, 0.8),
+    legend.justification.inside = c(0.5, 0.5), 
+    legend.background = element_rect(fill = "white", color = "grey80") 
+  ) + 
+  labs(title = "Transfer credit histogram", y = "students", x = "credits", subtitle = "Grouped by direct admit status")
+
+# Adjusted dimensions so the graphic elements scale beautifully into the narrower container
+ggsave("plots/credit_histogram_side_by_side.pdf", plot = p, width = 4.2, height = 4)
+
+cat("\\includegraphics[width=\\textwidth]{plots/credit_histogram_side_by_side.pdf}\n")
+```
+    \caption{Transfer credit histogram by admission status.  Missing data removed.}
+  \end{minipage}
+  \vspace{-10pt}
+\end{figure}
+\vspace{-10pt}
+```{r gpa summary, echo=FALSE, collapse = TRUE}
+gpa <- FA26_enroll_mod |> 
+  group_by(direct_admit) |> 
+  # 1. Flatten the hidden matrix dimensions and replace 0s with NA
+  mutate(
+    hs_flat = if_else(as.vector(high_school_gpa_recalculated) > 0, as.vector(high_school_gpa_recalculated), NA_real_),
+    trans_flat = if_else(as.vector(cumulative_transfer_gpa) > 0, as.vector(cumulative_transfer_gpa), NA_real_)
+  ) |> 
+  # 2. Summarize cleanly by ignoring the NAs
+  summarize(
+    n = n(), 
+    mean_HS_GPA       = mean(hs_flat, na.rm = TRUE), 
+    min_HS_GPA        = min(hs_flat, na.rm = TRUE), 
+    mean_transfer_GPA = mean(trans_flat, na.rm = TRUE), 
+    min_transfer_GPA  = min(trans_flat, na.rm = TRUE),
+    n_HS_below_3.7    = sum(hs_flat < 3.7, na.rm = TRUE),
+    n_transfer_below_3.7 = sum(trans_flat <3.7, na.rm = TRUE),
+    n_transfer_below_3.25 = sum(trans_flat <3.25, na.rm = TRUE)
+  )
+
+library(knitr)
+library(kableExtra)
+
+# 1. You MUST wrap multi-line strings in kableExtra::linebreak() for LaTeX to process them
+header_names <- c(
+  "Direct\nAdmit", 
+  "n", 
+  "Mean HS\nGPA", 
+  "Min HS\nGPA", 
+  "Mean\nTransfer\nGPA", 
+  "Min\nTransfer\nGPA",
+  "HS\nbelow\n3.7",
+  "Transfer\nbelow\n3.7",
+  "Transfer\nbelow\n3.25"
+  
+)
+
+knitr::kable(
+  gpa, 
+  format = "latex", 
+  digits = 3, 
+  # 2. Assign the explicit, compressed widths directly to the kable align parameter. 
+  # This bypasses the broken column_spec function entirely.
+  align = c(
+    ">{\\centering\\arraybackslash}m{1.0cm}",
+    ">{\\centering\\arraybackslash}m{1.0cm}",
+    ">{\\centering\\arraybackslash}m{1.5cm}",
+    ">{\\centering\\arraybackslash}m{1.5cm}",
+    ">{\\centering\\arraybackslash}m{1.5cm}",
+    ">{\\centering\\arraybackslash}m{1.5cm}",
+    ">{\\centering\\arraybackslash}m{1.5cm}",
+    ">{\\centering\\arraybackslash}m{1.5cm}",
+    ">{\\centering\\arraybackslash}m{1.5cm}"
+  ), 
+  col.names = linebreak(header_names, align = "c"), # 3. Forces headers to wrap and center
+  caption = "High School (HS) and Transfer GPA for direct admit and non-direct admit students", 
+  table.envir = "table", 
+  position = "H", 
+  booktabs = TRUE, 
+  escape = FALSE, 
+  toprule = "", 
+  midrule = "\\midrule", 
+  bottomrule = ""
+) |> 
+  row_spec(0, bold = TRUE) # This will now safely bold your headers without resetting widths
+```
+\begin{itemize}
+    \item \textbf{Transfer GPA Basis:} Calculations are determined by the number of credits transferred, rather than the total cumulative credits completed at previous institutions.
+    \item \textbf{Timeline Overlap:} Most/many transfer GPAs were finalized during the Spring 2026 term, occurring \textit{after} scholarship offers and direct admission decisions had already been extended.
+\end{itemize}
+
