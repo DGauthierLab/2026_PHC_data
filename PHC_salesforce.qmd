@@ -19,6 +19,76 @@ library(httr)
 
 options(httr_oob_default = TRUE)
 sf_auth()
+```
+
+```{r import swrbook}
+#find most recent swrbook file and extract date information
+swr_info <- file.info(list.files("data", pattern = "swrbook.*\\.xlsx$", full.names = TRUE))
+
+# 2. Extract the path of the most recently modified swr file
+swr_most_recent<- rownames(swr_info)[which.max(swr_info$mtime)]
+
+# 3. Read that file (including your skip = 12 parameter)
+swr_raw <- read_excel(swr_most_recent) |>
+  filter(!is.na(SUB)) |>
+  clean_names() |>
+  mutate(ccourse = paste0(sub,course),
+         .after = course) |>
+  rename(mode = x12)
+
+#extract date of swrbook file creation
+swrfiledate <- str_extract(swr_info$mtime,"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
 ```
+
+```{r import salesforce}
+
+#find most recent PHC file and extract date information
+phc_info <- file.info(list.files("data", pattern = "^PHC.*\\.xlsx$", full.names = TRUE))
+
+# 2. Extract the path of the most recently modified file
+most_recent_file <- rownames(phc_info)[which.max(excel_files$mtime)]
+
+# 3. Read that file (including your skip = 12 parameter)
+phc_raw <- read_excel(most_recent_file, skip = 12)
+
+phc_filedate <- str_match(most_recent_file,".*-([0-9]{4}-[0-9]{2}-[0-9]{2}).*")[2]
+```
+
+```{r PHC courses}
+
+#define PHC courses
+phc_courselist <- c("COMM126R",
+         "ENGL126C",
+         "ENGL228C",
+         "ENGL127L",
+         "ARTH127A",
+         "MUSC126A",
+         "PHIL126P",
+         "PHIL227E",
+         "HIST127H",
+         "WGS226S",
+         "SOC226S",
+         "BIOL136N",
+         "BIOL137N",
+         "ASTP126N",
+         "ASTP127N",
+         "PHYS226N",
+         "PHYS227N")
+
+#filter PHC courses
+
+phc_courses <- fall2026_all |>
+  filter(ccourse %in% phc_courselist)
+
+phc_by_course <- phc_courses |>
+  group_by(ccourse,mode) |>
+  summarize(
+    sections = n(),
+    total_cap = sum(cap, na.rm = TRUE),
+    total_enroll = sum(enrollment, na.rm = TRUE),
+    remaining_seats = sum(cap, na.rm = TRUE) - sum(enrollment, na.rm = TRUE)
+  )
+```
+
