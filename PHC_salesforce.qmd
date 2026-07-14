@@ -3,6 +3,7 @@ title: "nPHC_PHC"
 format: pdf
 editor: visual
 ---
+
 ```{r setup}
 library(readxl)
 library(janitor)
@@ -11,28 +12,13 @@ library(kableExtra)
 library(salesforcer)
 library(httpuv)
 ```
+
 ```{r auth}
 library(salesforcer)
 library(httr)
 
-# 1. Clear any stuck options
-options(httr_oob_default = FALSE)
-options(httr_oath_loopback = FALSE)
-options(browser = function(url) {
-  cat("\n👉 Copy this URL, paste it into your browser, log in, and check the URL of the broken page you land on:\n\n", url, "\n\n")
-})
+options(httr_oob_default = TRUE)
+sf_auth()
 
-# 2. Build a login URL using Salesforce's universal standard callback endpoint
-my_client_id <- "3MVG9CEn_O3jvv0yRMQezJ8PwesiIknRU9v9j778rv78UvJ2JTQzSG.QduxyMxYaldoNEhO0eVvw4ogCT58c5"
-
-custom_auth_url <- paste0(
-  "https://olddominionuniversity8.my.salesforce.com/services/oauth2/authorize",
-  "?client_id=", my_client_id,
-  "&redirect_uri=https://login.salesforce.com/services/oauth2/success",
-  "&response_type=code"
-)
-
-cat(custom_auth_url)
 
 ```
-
