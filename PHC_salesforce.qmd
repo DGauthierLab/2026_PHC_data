@@ -263,14 +263,39 @@ phc_nphc_cross <- phc_summ1 |>
   rename(nonPHC_course = course_id_left,
          nonPHC_mode = course_type) |>
   mutate(nonPHC_mode = str_extract(nonPHC_mode,"[A-Z]{3}")) |>
-  arrange(ccourse)
+  arrange(ccourse) |>
+
+  #create temporary logic column for formatting of PHC/nPHC column
+  mutate(ital_logic = case_when(
+    remaining_xlseats > 0 & phc_students_enrolled > 0 ~ 1,
+    .default = 0
+         )
+  ) |>
   
- 
+  #rowwise() |>
+  #conditional formatting of cells
+  mutate(
+    remaining_xlseats = if_else(
+      remaining_xlseats < 5,
+      text_spec(remaining_xlseats, format = "latex", bold = TRUE, font_size = 13),
+      text_spec(remaining_xlseats, format = "latex", font_size = 12)
+    )#,
+    # phc_students_enrolled = if_else(
+    #   ital_logic == 1,
+    #   text_spec(phc_students_enrolled, format = "latex", italic = TRUE, font_size = 13),
+    #   text_spec(phc_students_enrolled, format = "latex", italic = FALSE, font_size = 12)
+    # )
+   ) |>
+  ungroup() |>
+  select(-ital_logic)  
+
+
 
   
 headers3 <- c("PHC course", "PHC course mode", "PHC Cap","PHC Enrollment", "Open PHC Seats","PHC xl Cap","PHC xl Enrollment", "Open xl PHC Seats", "nonPHC Course", "nonPHC mode","PHC in non-PHC course")
 knitr::kable(phc_nphc_cross, 
-             col.names = headers3)
+             col.names = headers3,
+             )
 ```
 :::
 
