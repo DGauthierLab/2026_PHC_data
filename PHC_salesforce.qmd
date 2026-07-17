@@ -25,6 +25,7 @@ library(tidyverse)
 library(kableExtra)
 library(salesforcer)
 library(httpuv)
+library(gt)
 ```
 ```{r generate file date info for subtitles}
 #find most recent swrbook file and extract date information
@@ -264,38 +265,35 @@ phc_nphc_cross <- phc_summ1 |>
          nonPHC_mode = course_type) |>
   mutate(nonPHC_mode = str_extract(nonPHC_mode,"[A-Z]{3}")) |>
   arrange(ccourse) |>
-
-  #create temporary logic column for formatting of PHC/nPHC column
-  mutate(ital_logic = case_when(
-    remaining_xlseats > 0 & phc_students_enrolled > 0 ~ 1,
-    .default = 0
-         )
+mutate( 
+    remaining_xlseats_numeric = remaining_xlseats, 
+    
+    # Format Open XL Seats: Red + Bold (Using Pandoc's native class layout)
+    remaining_xlseats = if_else( 
+      remaining_xlseats_numeric < 5, 
+      paste0("[**", remaining_xlseats_numeric, "**]{color=\"red\"}"), 
+      as.character(remaining_xlseats_numeric)
+    ), 
+    
+    # Format PHC Enrolled: Italic
+    phc_students_enrolled = if_else( 
+      remaining_xlseats_numeric > 0 & phc_students_enrolled > 0, 
+      paste0("[*", phc_students_enrolled, "*]"), 
+      as.character(phc_students_enrolled)
+    ) 
   ) |>
-  
-  #rowwise() |>
-  #conditional formatting of cells
-  mutate(
-    remaining_xlseats = if_else(
-      remaining_xlseats < 5,
-      text_spec(remaining_xlseats, format = "latex", bold = TRUE, font_size = 13),
-      text_spec(remaining_xlseats, format = "latex", font_size = 12)
-    )#,
-    # phc_students_enrolled = if_else(
-    #   ital_logic == 1,
-    #   text_spec(phc_students_enrolled, format = "latex", italic = TRUE, font_size = 13),
-    #   text_spec(phc_students_enrolled, format = "latex", italic = FALSE, font_size = 12)
-    # )
-   ) |>
-  ungroup() |>
-  select(-ital_logic)  
+  select(-remaining_xlseats_numeric)
 
-
-
-  
+# Setup Clean Headers
 headers3 <- c("PHC course", "PHC course mode", "PHC Cap","PHC Enrollment", "Open PHC Seats","PHC xl Cap","PHC xl Enrollment", "Open xl PHC Seats", "nonPHC Course", "nonPHC mode","PHC in non-PHC course")
-knitr::kable(phc_nphc_cross, 
-             col.names = headers3,
-             )
+
+# 3. Render via knitr markdown (No escape = FALSE needed, strings stay separate)
+knitr::kable(phc_nphc_cross, col.names = headers3, format = "markdown")
+  
+  
+  
+  
+
 ```
 :::
 
