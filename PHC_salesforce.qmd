@@ -1,9 +1,23 @@
 ---
-title: "nPHC_PHC"
-format: pdf
-editor: visual
+title: "PHC student enrollment report"
+date: "2026-06-26"
+format:
+  pdf:
+    keep-tex: true
+    fig-pos: "H"
+    include-in-header:
+      text: |
+        \usepackage{titling}
+        \pretitle{\begin{center}\LARGE\bfseries}
+        \posttitle{\end{center}}
+        % Pulls the date up into the blank space where 'author' usually sits
+        \renewcommand\maketitlehookb{\vspace{-5em}}
+         \usepackage{pdflscape}
+execute:
+  echo: false
+  warning: false
 ---
-
+\vspace{-20pt}
 ```{r setup}
 library(readxl)
 library(janitor)
@@ -12,8 +26,51 @@ library(kableExtra)
 library(salesforcer)
 library(httpuv)
 ```
+```{r generate file date info for subtitles}
+#find most recent swrbook file and extract date information
+swr_info <- list.files("data", pattern = "swrbook.*\\.xlsx$", full.names = TRUE)
+#extract date strings from filenames
+swr_date_strings <- str_extract(swr_info, "\\d{4}[-_\\.]?\\d{2}[-_\\.]?\\d{2}")
+
+# Replacing underscores with dashes so as.Date reads it uniformly
+swr_clean_dates <- # Standardize all separators to dashes
+str_replace_all(swr_date_strings, "[_\\.]", "-") |>
+as.Date(swr_clean_dates, format = "%Y-%m-%d")
+
+#create latest file path and date
+swr_latest_file <- swr_info[which.max(swr_clean_dates)]
+swr_latest_filedate <- str_match(swr_latest_file, ".*([0-9]{4}-[0-9]{2}-[0-9]{2}).*")[2]
+
+#find most recent phc salesforce file and extract date information
+phc_info <- list.files("data", pattern = "^PHC.*\\.xlsx$", full.names = TRUE)
+#extract date strings from filenames
+phc_date_strings <- str_extract(phc_info, "\\d{4}[-_\\.]?\\d{2}[-_\\.]?\\d{2}")
+
+# Replacing underscores with dashes so as.Date reads it uniformly
+phc_clean_dates <- # Standardize all separators to dashes
+str_replace_all(phc_date_strings, "[_\\.]", "-") |>
+as.Date(phc_clean_dates, format = "%Y-%m-%d")
+
+#create latest file path and date
+phc_latest_file <- phc_info[which.max(phc_clean_dates)]
+phc_latest_filedate <- str_match(phc_latest_file, ".*([0-9]{4}-[0-9]{2}-[0-9]{2}).*")[2]
+
+# Create report subtitle
+my_subtitle <- paste("swrbook version", swr_latest_filedate, "-", "salesforce version", phc_latest_filedate)
+```
+
+\begin{center}
+  \textit{data versions} \\
+  {\large `r my_subtitle`}
+\end{center}
+\vspace{-10pt}
+
 
 ```{r auth}
+#| eval: false
+#| include: false
+
+
 library(salesforcer)
 library(httr)
 
@@ -22,42 +79,46 @@ sf_auth()
 ```
 
 ```{r import swrbook}
-#find most recent swrbook file and extract date information
-swr_info <- file.info(list.files("data", pattern = "swrbook.*\\.xlsx$", full.names = TRUE))
 
-# 2. Extract the path of the most recently modified swr file
-swr_most_recent<- rownames(swr_info)[which.max(swr_info$mtime)]
 
 # 3. Read that file (including your skip = 12 parameter)
-swr_raw <- read_excel(swr_most_recent) |>
+swr_raw <- read_excel(swr_latest_file) |>
   filter(!is.na(SUB)) |>
   clean_names() |>
   mutate(ccourse = paste0(sub,course),
          .after = course) |>
-  rename(mode = x12)
+  rename(mode = x12) |>
+  relocate(xlist_cap, .after = cap) |>
+  relocate(xlist_enrollment, .after = enrollment)
 
-#extract date of swrbook file creation
-swrfiledate <- str_extract(swr_info$mtime,"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
 
 
 ```
 
 ```{r import salesforce}
 
-#find most recent PHC file and extract date information
-phc_info <- file.info(list.files("data", pattern = "^PHC.*\\.xlsx$", full.names = TRUE))
+#read salesforce file
+phc_raw <- read_excel(phc_latest_file, skip = 12) |>
+  clean_names() |>#create consistent course code number
+  mutate(
+    ccourse = 
+      str_replace(
+        course_offering_name, 
+        "([A-Z]{3,4}).([A-Z0-9]{4}).*", "\\1\\2"
+        ),
+    sub = 
+      str_replace(
+      course_offering_name, 
+      "([A-Z]{3,4}).([A-Z0-9]{4}).*", "\\1"
+      ),
+    .after = course_offering_name
+    )
 
-# 2. Extract the path of the most recently modified file
-most_recent_file <- rownames(phc_info)[which.max(excel_files$mtime)]
 
-# 3. Read that file (including your skip = 12 parameter)
-phc_raw <- read_excel(most_recent_file, skip = 12)
-
-phc_filedate <- str_match(most_recent_file,".*-([0-9]{4}-[0-9]{2}-[0-9]{2}).*")[2]
 ```
 
-```{r PHC courses}
-
+```{r PHC course availability}
 #define PHC courses
 phc_courselist <- c("COMM126R",
          "ENGL126C",
@@ -78,17 +139,139 @@ phc_courselist <- c("COMM126R",
          "PHYS227N")
 
 #filter PHC courses
-
-phc_courses <- fall2026_all |>
-  filter(ccourse %in% phc_courselist)
-
-phc_by_course <- phc_courses |>
-  group_by(ccourse,mode) |>
-  summarize(
-    sections = n(),
-    total_cap = sum(cap, na.rm = TRUE),
-    total_enroll = sum(enrollment, na.rm = TRUE),
-    remaining_seats = sum(cap, na.rm = TRUE) - sum(enrollment, na.rm = TRUE)
-  )
 ```
 
+```{r PHC course/section availability}
+#| label: tbl-honors-avail
+#| tbl-cap: "Honors course availability by crn"
+
+swr_phc_courses <- swr_raw |>
+  filter(ccourse %in% phc_courselist)
+
+phc_summ1 <- swr_phc_courses |> 
+  # Move 'mode' to group_by so summary calculations remain 1:1
+  group_by(ccourse, crn, mode) |> 
+  summarize(
+    total_cap = sum(cap, na.rm = TRUE),
+    total_enroll = sum(enrollment, na.rm = TRUE),
+    remaining_seats = sum(cap, na.rm = TRUE) - sum(enrollment, na.rm = TRUE),
+    total_xlcap = sum(xlist_cap, na.rm = TRUE),
+    total_xlenroll = sum(xlist_enrollment, na.rm = TRUE),
+    remaining_xlseats = sum(xlist_cap, na.rm = TRUE) - sum(xlist_enrollment, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+headers <- c("Course","CRN","Mode","Cap","Enrollment","Available","XLCap","XLEnrollment","XLAvailable")
+knitr::kable(phc_summ1, 
+             booktabs = TRUE, 
+             col.names = headers)
+```
+
+```{r PHC students in non-PHC sections}
+#| echo: false
+##| tbl-cap: "PHC student enrollment in non-PHC courses by course"
+
+phc_nphc_summ1 <- phc_raw |>
+  filter(!is.na(ccourse)) |>
+  group_by(ccourse) |>
+  summarize(
+    phc_students_enrolled = n()
+  )
+
+# headers2<-c("Course","PHC enrollment")
+# knitr::kable(phc_nphc_summ1, 
+#              col.names = headers2)
+```
+{{< pagebreak >}}
+
+::: {.landscape}
+```{r targeted comms}
+#| echo: false
+#| tbl-cap: "PHC student enrollment in non-PHC courses by subject"
+#| tbl-colwidths: [16,10,10,10,10,10,10,10,16,8,14]
+ phc_summ2 <- swr_phc_courses |>
+  group_by(sub) |>
+ summarize(
+    total_cap = sum(cap, na.rm = TRUE),
+    total_enroll = sum(enrollment, na.rm = TRUE),
+    remaining_seats = sum(cap, na.rm = TRUE) - sum(enrollment, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+phc_nphc_summ2 <- phc_raw |>
+  filter(!is.na(ccourse)) |>
+  group_by(ccourse,course_type) |>
+  summarize(
+    phc_students_enrolled = n()
+  ) |>
+  mutate(mode = str_extract(course_type, "[A-Z]{3}"))
+
+#join tables
+
+#Create explicit mapping table
+course_map <- tibble(
+  course_id_left  = c("ARTH121A",
+                      "ASTP103N",
+                      "ASTP104N",
+                      "BIOL121N",
+                      "BIOL122N",
+                      "COMM101R",
+                      "ENGL110C",
+                      "ENGL112L",
+                      "ENGL231C",
+                      "HIST102H",
+                      "MUSC264A",
+                      "PHIL110P",
+                      "PHIL250E",
+                      "PHYS231N",
+                      "PHYS232N",
+                      "SOC201S",
+                      "WGS201S"),
+  course_id_right = c("ARTH127A", 
+                      "ASTP126N",
+                      "ASTP127N",
+                      "BIOL136N",
+                      "BIOL137N",
+                      "COMM126R",
+                      "ENGL126C",
+                      "ENGL127L",
+                      "ENGL228C",
+                      "HIST127H",
+                      "MUSC126A",
+                      "PHIL126P",
+                      "PHIL227E",
+                      "PHYS226N",
+                      "PHYS227N",
+                      "SOC226S",
+                      "WGS226S")
+)
+
+# 2. Join using the crosswalk table
+phc_nphc_cross <- phc_summ1 |>
+  group_by(ccourse, mode) |>
+  summarize(
+    total_cap = sum(total_cap, na.rm = TRUE),
+    total_enroll = sum(total_enroll, na.rm = TRUE),
+    remaining_seats = sum(total_cap, na.rm = TRUE) - sum(total_enroll, na.rm = TRUE),
+    total_xlcap = sum(total_xlcap, na.rm = TRUE),
+    total_xlenroll = sum(total_xlenroll, na.rm = TRUE),
+    remaining_xlseats = sum(total_xlcap, na.rm = TRUE) - sum(total_xlenroll, na.rm = TRUE)) |>
+  left_join(course_map, 
+            by = c("ccourse" = "course_id_right")) |>
+  left_join(phc_nphc_summ2, 
+            by = join_by(course_id_left == ccourse, mode == mode)) |>
+  rename(nonPHC_course = course_id_left,
+         nonPHC_mode = course_type) |>
+  mutate(nonPHC_mode = str_extract(nonPHC_mode,"[A-Z]{3}")) |>
+  arrange(remaining_xlseats,ccourse)
+  
+ 
+
+  
+headers3 <- c("PHC course", "PHC course mode", "PHC Cap","PHC Enrollment", "Open PHC Seats","PHC xl Cap","PHC xl Enrollment", "Open xl PHC Seats", "nonPHC Course", "nonPHC mode","PHC in non-PHC course")
+knitr::kable(phc_nphc_cross, 
+             col.names = headers3)
+```
+:::
+
+{{< pagebreak >}}
