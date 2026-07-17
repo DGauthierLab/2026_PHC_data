@@ -1,5 +1,4 @@
 % Options for packages loaded elsewhere
-% Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
@@ -8,22 +7,21 @@
   letterpaper,
   DIV=11,
   numbers=noendperiod]{scrartcl}
-\usepackage{xcolor}
+
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
+  \usepackage{unicode-math}
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
+\ifPDFTeX\else  
+    % xetex/luatex font selection
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -41,6 +39,9 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 % Make \paragraph and \subparagraph free-standing
 \makeatletter
 \ifx\paragraph\undefined\else
@@ -66,8 +67,8 @@
 \makeatother
 
 
-\usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -93,20 +94,6 @@
 \def\fps@figure{htbp}
 \makeatother
 
-
-
-
-
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-
-
-
- 
-
-
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
@@ -127,6 +114,7 @@
 % Pulls the date up into the blank space where 'author' usually sits
 \renewcommand\maketitlehookb{\vspace{-5em}}
  \usepackage{pdflscape}
+ \usepackage{xcolor}
 \KOMAoption{captions}{tableheading}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
@@ -172,9 +160,11 @@
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
+
 \usepackage{bookmark}
+
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
+\urlstyle{same} % disable monospaced font for URLs
 \hypersetup{
   pdftitle={PHC student enrollment report},
   colorlinks=true,
@@ -188,6 +178,7 @@
 \title{PHC student enrollment report}
 \author{}
 \date{2026-06-26}
+
 \begin{document}
 \maketitle
 
@@ -200,18 +191,17 @@
 \end{center}
 \vspace{-10pt}
 
-{
-
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1184}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0789}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0658}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0526}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1447}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1316}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0789}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1711}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1579}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1047}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0698}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0581}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0465}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1279}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1163}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0698}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1512}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1395}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1163}}@{}}
 
 \caption{\label{tbl-honors-avail}Honors course availability by crn}
 
@@ -236,176 +226,106 @@ XLCap
 XLEnrollment
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 XLAvailable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+WL\_actual
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-ARTH127A & 15968 & LEC & 20 & 20 & 0 & 0 & 0 & 0 \\
-ASTP126N & 18363 & LAB & 24 & 2 & 22 & 24 & 23 & 1 \\
-ASTP126N & 18364 & LEC & 116 & 7 & 109 & 116 & 116 & 0 \\
-ASTP126N & 18365 & LAB & 24 & 2 & 22 & 24 & 22 & 2 \\
-ASTP126N & 18366 & LAB & 24 & 0 & 24 & 24 & 24 & 0 \\
-ASTP126N & 18367 & LAB & 24 & 2 & 22 & 24 & 24 & 0 \\
-ASTP126N & 18368 & LAB & 24 & 1 & 23 & 24 & 23 & 1 \\
-ASTP127N & 18369 & LAB & 24 & 0 & 24 & 24 & 16 & 8 \\
-ASTP127N & 18370 & LAB & 24 & 2 & 22 & 24 & 24 & 0 \\
-ASTP127N & 18371 & LAB & 24 & 1 & 23 & 24 & 21 & 3 \\
-ASTP127N & 18374 & LEC & 20 & 4 & 16 & 116 & 108 & 8 \\
-ASTP127N & 18375 & LAB & 24 & 1 & 23 & 24 & 24 & 0 \\
-ASTP127N & 18377 & LAB & 24 & 0 & 24 & 24 & 23 & 1 \\
-BIOL136N & 15550 & LEC & 7 & 4 & 3 & 200 & 143 & 57 \\
-BIOL137N & 19104 & LAB & 20 & 4 & 16 & 0 & 0 & 0 \\
-COMM126R & 16389 & LEC & 20 & 20 & 0 & 0 & 0 & 0 \\
-COMM126R & 17667 & LEC & 20 & 20 & 0 & 0 & 0 & 0 \\
-ENGL126C & 16641 & LEC & 19 & 19 & 0 & 0 & 0 & 0 \\
-ENGL126C & 22082 & LEC & 20 & 3 & 17 & 0 & 0 & 0 \\
-ENGL127L & 11760 & LEC & 20 & 16 & 4 & 25 & 25 & 0 \\
-ENGL127L & 18429 & LEC & 20 & 19 & 1 & 0 & 0 & 0 \\
-ENGL228C & 18376 & LEC & 19 & 16 & 3 & 0 & 0 & 0 \\
-ENGL228C & 22079 & LEC & 35 & 0 & 35 & 0 & 0 & 0 \\
-HIST127H & 19770 & LEC & 10 & 10 & 0 & 35 & 35 & 0 \\
-MUSC126A & 11302 & LEC & 24 & 20 & 4 & 0 & 0 & 0 \\
-PHIL126P & 19212 & LEC & 25 & 20 & 5 & 0 & 0 & 0 \\
-PHIL227E & 21103 & LEC & 25 & 17 & 8 & 0 & 0 & 0 \\
-PHYS226N & 11299 & LEC & 20 & 7 & 13 & 60 & 59 & 1 \\
-PHYS226N & 11717 & LAB & 32 & 1 & 31 & 32 & 14 & 18 \\
-PHYS226N & 11719 & LAB & 32 & 1 & 31 & 32 & 26 & 6 \\
-PHYS226N & 13487 & REC & 20 & 7 & 13 & 20 & 7 & 13 \\
-PHYS226N & 13491 & LAB & 32 & 2 & 30 & 32 & 15 & 17 \\
-PHYS226N & 13495 & LAB & 32 & 2 & 30 & 32 & 32 & 0 \\
-PHYS226N & 13498 & LAB & 32 & 0 & 32 & 32 & 17 & 15 \\
-PHYS226N & 13501 & LAB & 32 & 1 & 31 & 32 & 5 & 27 \\
-PHYS227N & 10868 & LEC & 55 & 5 & 50 & 55 & 55 & 0 \\
-PHYS227N & 11457 & LAB & 32 & 0 & 32 & 32 & 32 & 0 \\
-PHYS227N & 11721 & LAB & 32 & 4 & 28 & 32 & 29 & 3 \\
-PHYS227N & 13489 & REC & 20 & 5 & 15 & 20 & 5 & 15 \\
-PHYS227N & 13506 & LAB & 32 & 0 & 32 & 32 & 31 & 1 \\
-PHYS227N & 13510 & LAB & 32 & 1 & 31 & 32 & 18 & 14 \\
-SOC226S & 20976 & LEC & 30 & 25 & 5 & 0 & 0 & 0 \\
-WGS226S & 19834 & LEC & 8 & 5 & 3 & 33 & 15 & 18 \\
+ARTH127A & 15968 & LEC & 20 & 20 & 0 & 0 & 0 & 0 & 2 \\
+ASTP126N & 18363 & LAB & 24 & 2 & 22 & 24 & 23 & 1 & 0 \\
+ASTP126N & 18364 & LEC & 116 & 7 & 109 & 116 & 116 & 0 & 0 \\
+ASTP126N & 18365 & LAB & 24 & 2 & 22 & 24 & 22 & 2 & 0 \\
+ASTP126N & 18366 & LAB & 24 & 0 & 24 & 24 & 24 & 0 & 0 \\
+ASTP126N & 18367 & LAB & 24 & 2 & 22 & 24 & 24 & 0 & 0 \\
+ASTP126N & 18368 & LAB & 24 & 1 & 23 & 24 & 23 & 1 & 0 \\
+ASTP127N & 18369 & LAB & 24 & 0 & 24 & 24 & 16 & 8 & 0 \\
+ASTP127N & 18370 & LAB & 24 & 2 & 22 & 24 & 24 & 0 & 0 \\
+ASTP127N & 18371 & LAB & 24 & 1 & 23 & 24 & 21 & 3 & 0 \\
+ASTP127N & 18374 & LEC & 20 & 4 & 16 & 116 & 108 & 8 & 0 \\
+ASTP127N & 18375 & LAB & 24 & 1 & 23 & 24 & 24 & 0 & 0 \\
+ASTP127N & 18377 & LAB & 24 & 0 & 24 & 24 & 23 & 1 & 0 \\
+BIOL136N & 15550 & LEC & 7 & 4 & 3 & 200 & 143 & 57 & 0 \\
+BIOL137N & 19104 & LAB & 20 & 4 & 16 & 0 & 0 & 0 & 0 \\
+COMM126R & 16389 & LEC & 20 & 20 & 0 & 0 & 0 & 0 & 3 \\
+COMM126R & 17667 & LEC & 20 & 20 & 0 & 0 & 0 & 0 & 1 \\
+ENGL126C & 16641 & LEC & 19 & 19 & 0 & 0 & 0 & 0 & 2 \\
+ENGL126C & 22082 & LEC & 20 & 3 & 17 & 0 & 0 & 0 & 0 \\
+ENGL127L & 11760 & LEC & 20 & 16 & 4 & 25 & 25 & 0 & 2 \\
+ENGL127L & 18429 & LEC & 20 & 19 & 1 & 0 & 0 & 0 & 0 \\
+ENGL228C & 18376 & LEC & 19 & 16 & 3 & 0 & 0 & 0 & 0 \\
+ENGL228C & 22079 & LEC & 35 & 0 & 35 & 0 & 0 & 0 & 0 \\
+HIST127H & 19770 & LEC & 10 & 10 & 0 & 35 & 35 & 0 & 2 \\
+MUSC126A & 11302 & LEC & 24 & 20 & 4 & 0 & 0 & 0 & 0 \\
+PHIL126P & 19212 & LEC & 25 & 20 & 5 & 0 & 0 & 0 & 0 \\
+PHIL227E & 21103 & LEC & 25 & 17 & 8 & 0 & 0 & 0 & 0 \\
+PHYS226N & 11299 & LEC & 20 & 7 & 13 & 60 & 59 & 1 & 0 \\
+PHYS226N & 11717 & LAB & 32 & 1 & 31 & 32 & 14 & 18 & 0 \\
+PHYS226N & 11719 & LAB & 32 & 1 & 31 & 32 & 26 & 6 & 0 \\
+PHYS226N & 13487 & REC & 20 & 7 & 13 & 20 & 7 & 13 & 0 \\
+PHYS226N & 13491 & LAB & 32 & 2 & 30 & 32 & 15 & 17 & 0 \\
+PHYS226N & 13495 & LAB & 32 & 2 & 30 & 32 & 32 & 0 & 0 \\
+PHYS226N & 13498 & LAB & 32 & 0 & 32 & 32 & 17 & 15 & 0 \\
+PHYS226N & 13501 & LAB & 32 & 1 & 31 & 32 & 5 & 27 & 0 \\
+PHYS227N & 10868 & LEC & 55 & 5 & 50 & 55 & 55 & 0 & 0 \\
+PHYS227N & 11457 & LAB & 32 & 0 & 32 & 32 & 32 & 0 & 0 \\
+PHYS227N & 11721 & LAB & 32 & 4 & 28 & 32 & 29 & 3 & 0 \\
+PHYS227N & 13489 & REC & 20 & 5 & 15 & 20 & 5 & 15 & 0 \\
+PHYS227N & 13506 & LAB & 32 & 0 & 32 & 32 & 31 & 1 & 0 \\
+PHYS227N & 13510 & LAB & 32 & 1 & 31 & 32 & 18 & 14 & 0 \\
+SOC226S & 20976 & LEC & 30 & 25 & 5 & 0 & 0 & 0 & 0 \\
+WGS226S & 19834 & LEC & 8 & 5 & 3 & 33 & 15 & 18 & 0 \\
 
 \end{longtable}
-
-}
 
 \newpage{}
 
 \begin{landscape}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1300}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1300}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0700}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1100}}@{}}
-\caption{PHC student enrollment in non-PHC courses by
-subject}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-PHC course
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-PHC course mode
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC Cap
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC Enrollment
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Open PHC Seats
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC xl Cap
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC xl Enrollment
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Open xl PHC Seats
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-nonPHC Course
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-nonPHC mode
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-PHC in non-PHC course
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-PHC course
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-PHC course mode
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC Cap
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC Enrollment
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Open PHC Seats
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC xl Cap
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-PHC xl Enrollment
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Open xl PHC Seats
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-nonPHC Course
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-nonPHC mode
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-PHC in non-PHC course
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-ARTH127A & LEC & 20 & 20 & 0 & 0 & 0 & {\textbf{0}} & ARTH121A & LEC &
-68 \\
-ASTP126N & LAB & 120 & 7 & 113 & 120 & 116 & {\textbf{4}} & ASTP103N &
-LAB & {[}\emph{12}{]} \\
-ASTP126N & LEC & 116 & 7 & 109 & 116 & 116 & {\textbf{0}} & ASTP103N &
-LEC & 12 \\
-ASTP127N & LAB & 120 & 4 & 116 & 120 & 108 & 12 & ASTP104N & LAB &
-{[}\emph{12}{]} \\
-ASTP127N & LEC & 20 & 4 & 16 & 116 & 108 & 8 & ASTP104N & LEC &
-{[}\emph{12}{]} \\
-BIOL136N & LEC & 7 & 4 & 3 & 200 & 143 & 57 & BIOL121N & LEC &
-{[}\emph{56}{]} \\
-BIOL137N & LAB & 20 & 4 & 16 & 0 & 0 & {\textbf{0}} & BIOL122N & LAB &
-56 \\
-COMM126R & LEC & 40 & 40 & 0 & 0 & 0 & {\textbf{0}} & COMM101R & LEC &
-153 \\
-ENGL126C & LEC & 39 & 22 & 17 & 0 & 0 & {\textbf{0}} & ENGL110C & LEC &
-116 \\
-ENGL127L & LEC & 40 & 35 & 5 & 25 & 25 & {\textbf{0}} & ENGL112L & LEC &
-44 \\
-ENGL228C & LEC & 54 & 16 & 38 & 0 & 0 & {\textbf{0}} & ENGL231C & LEC &
-6 \\
-HIST127H & LEC & 10 & 10 & 0 & 35 & 35 & {\textbf{0}} & HIST102H & LEC &
-41 \\
-MUSC126A & LEC & 24 & 20 & 4 & 0 & 0 & {\textbf{0}} & MUSC264A & LEC &
-38 \\
-PHIL126P & LEC & 25 & 20 & 5 & 0 & 0 & {\textbf{0}} & PHIL110P & LEC &
-32 \\
-PHIL227E & LEC & 25 & 17 & 8 & 0 & 0 & {\textbf{0}} & PHIL250E & LEC &
-5 \\
-PHYS226N & LAB & 192 & 7 & 185 & 192 & 109 & 83 & PHYS231N & LAB &
-{[}\emph{7}{]} \\
-PHYS226N & LEC & 20 & 7 & 13 & 60 & 59 & {\textbf{1}} & PHYS231N & LEC &
-{[}\emph{7}{]} \\
-PHYS226N & REC & 20 & 7 & 13 & 20 & 7 & 13 & PHYS231N & NA & NA \\
-PHYS227N & LAB & 128 & 5 & 123 & 128 & 110 & 18 & PHYS232N & LAB &
-{[}\emph{12}{]} \\
-PHYS227N & LEC & 55 & 5 & 50 & 55 & 55 & {\textbf{0}} & PHYS232N & LEC &
-12 \\
-PHYS227N & REC & 20 & 5 & 15 & 20 & 5 & 15 & PHYS232N & NA & NA \\
-SOC226S & LEC & 30 & 25 & 5 & 0 & 0 & {\textbf{0}} & SOC201S & LEC &
-82 \\
-WGS226S & LEC & 8 & 5 & 3 & 33 & 15 & 18 & WGS201S & LEC &
-{[}\emph{1}{]} \\
-\end{longtable}
+\begin{table}[!h]
+\caption{PHC student enrollment in non-PHC courses by subject. Red indicates
+full/nearly full Honors sections. Green italics indicates PHC students
+enrolled in non-PHC courses for which seats in PHC equivalents are
+available}\tabularnewline
+
+\centering\begingroup\fontsize{12}{14}\selectfont
+
+\begin{tabular}{>{\raggedright\arraybackslash}p{2cm}>{\centering\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{2cm}>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.5cm}}
+\toprule
+PHC course & PHC course mode & PHC Cap & PHC Enrollment & Open PHC Seats & PHC xl Cap & PHC xl Enrollment & Open xl PHC Seats & PHC waitlist & nonPHC Course & nonPHC mode & PHC in non-PHC course\\
+\midrule
+\cellcolor{gray!10}{ARTH127A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{ARTH121A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{68}\\
+ASTP126N & LAB & 120 & 7 & 113 & 120 & 116 & \textcolor{red}{\textbf{4}} & 0 & ASTP103N & LAB & \textcolor{green!50!black}{\textit{12}}\\
+\cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{109} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ASTP103N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{12}\\
+ASTP127N & LAB & 120 & 4 & 116 & 120 & 108 & 12 & 0 & ASTP104N & LAB & \textcolor{green!50!black}{\textit{12}}\\
+\cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{108} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ASTP104N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{12}}}\\
+\addlinespace
+BIOL136N & LEC & 7 & 4 & 3 & 200 & 143 & 57 & 0 & BIOL121N & LEC & \textcolor{green!50!black}{\textit{56}}\\
+\cellcolor{gray!10}{BIOL137N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{BIOL122N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{56}\\
+COMM126R & LEC & 40 & 40 & 0 & 0 & 0 & \textcolor{red}{\textbf{0}} & 4 & COMM101R & LEC & 153\\
+\cellcolor{gray!10}{ENGL126C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{39} & \cellcolor{gray!10}{22} & \cellcolor{gray!10}{17} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{ENGL110C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{116}\\
+ENGL127L & LEC & 40 & 35 & 5 & 25 & 25 & \textcolor{red}{\textbf{0}} & 2 & ENGL112L & LEC & 44\\
+\addlinespace
+\cellcolor{gray!10}{ENGL228C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{54} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{38} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ENGL231C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{6}\\
+HIST127H & LEC & 10 & 10 & 0 & 35 & 35 & \textcolor{red}{\textbf{0}} & 2 & HIST102H & LEC & 41\\
+\cellcolor{gray!10}{MUSC126A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{MUSC264A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{38}\\
+PHIL126P & LEC & 25 & 20 & 5 & 0 & 0 & \textcolor{red}{\textbf{0}} & 0 & PHIL110P & LEC & 32\\
+\cellcolor{gray!10}{PHIL227E} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{17} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHIL250E} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{5}\\
+\addlinespace
+PHYS226N & LAB & 192 & 7 & 185 & 192 & 109 & 83 & 0 & PHYS231N & LAB & \textcolor{green!50!black}{\textit{7}}\\
+\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{13} & \cellcolor{gray!10}{60} & \cellcolor{gray!10}{59} & \cellcolor{gray!10}{\textcolor{red}{\textbf{1}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS231N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{7}}}\\
+PHYS226N & REC & 20 & 7 & 13 & 20 & 7 & 13 & 0 & PHYS231N & NA & NA\\
+\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{128} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{123} & \cellcolor{gray!10}{128} & \cellcolor{gray!10}{110} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS232N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{12}}}\\
+PHYS227N & LEC & 55 & 5 & 50 & 55 & 55 & \textcolor{red}{\textbf{0}} & 0 & PHYS232N & LEC & 12\\
+\addlinespace
+\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{REC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS232N} & \cellcolor{gray!10}{NA} & \cellcolor{gray!10}{NA}\\
+SOC226S & LEC & 30 & 25 & 5 & 0 & 0 & \textcolor{red}{\textbf{0}} & 0 & SOC201S & LEC & 82\\
+\cellcolor{gray!10}{WGS226S} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{3} & \cellcolor{gray!10}{33} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{WGS201S} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{1}}}\\
+\bottomrule
+\end{tabular}
+\endgroup{}
+\end{table}
 
 \end{landscape}
 

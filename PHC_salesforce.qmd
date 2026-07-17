@@ -13,6 +13,7 @@ format:
         % Pulls the date up into the blank space where 'author' usually sits
         \renewcommand\maketitlehookb{\vspace{-5em}}
          \usepackage{pdflscape}
+         \usepackage{xcolor}
 execute:
   echo: false
   warning: false
@@ -90,7 +91,8 @@ swr_raw <- read_excel(swr_latest_file) |>
          .after = course) |>
   rename(mode = x12) |>
   relocate(xlist_cap, .after = cap) |>
-  relocate(xlist_enrollment, .after = enrollment)
+  relocate(xlist_enrollment, .after = enrollment) |>
+  rename(wl_actual =x31)
 
 
 
@@ -139,7 +141,7 @@ phc_courselist <- c("COMM126R",
          "PHYS226N",
          "PHYS227N")
 
-#filter PHC courses
+
 ```
 
 ```{r PHC course/section availability}
@@ -159,10 +161,11 @@ phc_summ1 <- swr_phc_courses |>
     total_xlcap = sum(xlist_cap, na.rm = TRUE),
     total_xlenroll = sum(xlist_enrollment, na.rm = TRUE),
     remaining_xlseats = sum(xlist_cap, na.rm = TRUE) - sum(xlist_enrollment, na.rm = TRUE),
+    total_wl_actual = sum(wl_actual, na.rm = TRUE),
     .groups = "drop"
   )
 
-headers <- c("Course","CRN","Mode","Cap","Enrollment","Available","XLCap","XLEnrollment","XLAvailable")
+headers <- c("Course","CRN","Mode","Cap","Enrollment","Available","XLCap","XLEnrollment","XLAvailable", "WL_actual")
 knitr::kable(phc_summ1, 
              booktabs = TRUE, 
              col.names = headers)
@@ -188,16 +191,8 @@ phc_nphc_summ1 <- phc_raw |>
 ::: {.landscape}
 ```{r targeted comms}
 #| echo: false
-#| tbl-cap: "PHC student enrollment in non-PHC courses by subject"
-#| tbl-colwidths: [16,10,10,10,10,10,10,10,16,8,14]
- phc_summ2 <- swr_phc_courses |>
-  group_by(sub) |>
- summarize(
-    total_cap = sum(cap, na.rm = TRUE),
-    total_enroll = sum(enrollment, na.rm = TRUE),
-    remaining_seats = sum(cap, na.rm = TRUE) - sum(enrollment, na.rm = TRUE),
-    .groups = "drop"
-  )
+#| tbl-cap: "PHC student enrollment in non-PHC courses by subject.  Red indicates full/nearly full Honors sections.  Green italics indicates PHC students enrolled in non-PHC courses for which seats in PHC equivalents are available"
+
 
 phc_nphc_summ2 <- phc_raw |>
   filter(!is.na(ccourse)) |>
@@ -256,44 +251,62 @@ phc_nphc_cross <- phc_summ1 |>
     remaining_seats = sum(total_cap, na.rm = TRUE) - sum(total_enroll, na.rm = TRUE),
     total_xlcap = sum(total_xlcap, na.rm = TRUE),
     total_xlenroll = sum(total_xlenroll, na.rm = TRUE),
-    remaining_xlseats = sum(total_xlcap, na.rm = TRUE) - sum(total_xlenroll, na.rm = TRUE)) |>
+    remaining_xlseats = sum(total_xlcap, na.rm = TRUE) - sum(total_xlenroll, na.rm = TRUE), 
+wl_actual = sum(total_wl_actual, na.rm = TRUE)
+           )   |>
   left_join(course_map, 
             by = c("ccourse" = "course_id_right")) |>
   left_join(phc_nphc_summ2, 
             by = join_by(course_id_left == ccourse, mode == mode)) |>
   rename(nonPHC_course = course_id_left,
-         nonPHC_mode = course_type) |>
-  mutate(nonPHC_mode = str_extract(nonPHC_mode,"[A-Z]{3}")) |>
+         nonPHC_mode = course_type) 
+  
+phc_nphc_cross_clean <- phc_nphc_cross %>%
+  mutate(nonPHC_mode = str_extract(nonPHC_mode, "[A-Z]{3}")) %>%
+  arrange(ccourse)
+
+library(gt)
+
+headers3 <- c("PHC course", "PHC course mode", "PHC Cap","PHC Enrollment", "Open PHC Seats","PHC xl Cap","PHC xl Enrollment", "Open xl PHC Seats", "PHC waitlist", "nonPHC Course", "nonPHC mode","PHC in non-PHC course")
+
+phc_nphc_cross_clean <- phc_nphc_cross |>
+  mutate(nonPHC_mode = str_extract(nonPHC_mode, "[A-Z]{3}")) |>
   arrange(ccourse) |>
-mutate( 
-    remaining_xlseats_numeric = remaining_xlseats, 
-    
-    # Format Open XL Seats: Red + Bold (Using Pandoc's native class layout)
-    remaining_xlseats = if_else( 
-      remaining_xlseats_numeric < 5, 
-      paste0("[**", remaining_xlseats_numeric, "**]{color=\"red\"}"), 
+  
+  mutate(
+    # Create the temporary numeric helper vector first
+    remaining_xlseats_numeric = remaining_xlseats,
+    # Native Quarto Markdown Span syntax for Red + Bold
+remaining_xlseats = if_else(
+      remaining_xlseats_numeric < 5,
+      paste0("\\textcolor{red}{\\textbf{", remaining_xlseats_numeric, "}}"),
       as.character(remaining_xlseats_numeric)
-    ), 
-    
-    # Format PHC Enrolled: Italic
-    phc_students_enrolled = if_else( 
-      remaining_xlseats_numeric > 0 & phc_students_enrolled > 0, 
-      paste0("[*", phc_students_enrolled, "*]"), 
+    ),
+# 2. Add the dynamic conditional italicization for the final column
+   phc_students_enrolled = if_else(
+      remaining_xlseats_numeric > 0 & phc_students_enrolled > 0,
+      paste0("\\textcolor{green!50!black}{\\textit{", phc_students_enrolled, "}}"),
       as.character(phc_students_enrolled)
-    ) 
-  ) |>
+   )
+  ) |> 
+  # Remove the helper variable so it doesn't show up in the final table output
   select(-remaining_xlseats_numeric)
 
-# Setup Clean Headers
-headers3 <- c("PHC course", "PHC course mode", "PHC Cap","PHC Enrollment", "Open PHC Seats","PHC xl Cap","PHC xl Enrollment", "Open xl PHC Seats", "nonPHC Course", "nonPHC mode","PHC in non-PHC course")
-
-# 3. Render via knitr markdown (No escape = FALSE needed, strings stay separate)
-knitr::kable(phc_nphc_cross, col.names = headers3, format = "markdown")
+knitr::kable(
+  phc_nphc_cross_clean, 
+  col.names = headers3, 
+  format = "latex", 
+  booktabs = TRUE,
+  align = c("l", "c", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
+  escape = FALSE
+) |>
+  kable_styling(latex_options = c("striped", "hold_position"), font_size = 12) |>
+  # 2. Control explicit column widths (adjust cm values to fit your exact data)
+  column_spec(c(1,10), width = "2cm") |>      # Text columns get a bit more room
+  column_spec(c(2:9), width = "1cm") |>      # Text columns get a bit more room
+  column_spec(c(11,12), width = "1.5cm")    # Modes can be narrow
   
-  
-  
-  
-
+##| tbl-colwidths: [16,10,10,10,10,10,10,10,8,16,8,14]
 ```
 :::
 
