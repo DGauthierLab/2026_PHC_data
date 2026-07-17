@@ -263,7 +263,7 @@ phc_nphc_cross <- phc_summ1 |>
   rename(nonPHC_course = course_id_left,
          nonPHC_mode = course_type) |>
   mutate(nonPHC_mode = str_extract(nonPHC_mode,"[A-Z]{3}")) |>
-  arrange(remaining_xlseats,ccourse)
+  arrange(ccourse)
   
  
 
