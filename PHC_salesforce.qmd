@@ -82,8 +82,6 @@ sf_auth()
 
 ```{r import swrbook}
 
-
-# 3. Read that file (including your skip = 12 parameter)
 swr_raw <- read_excel(swr_latest_file) |>
   filter(!is.na(SUB)) |>
   clean_names() |>
@@ -93,9 +91,6 @@ swr_raw <- read_excel(swr_latest_file) |>
   relocate(xlist_cap, .after = cap) |>
   relocate(xlist_enrollment, .after = enrollment) |>
   rename(wl_actual =x31)
-
-
-
 
 ```
 
@@ -166,9 +161,17 @@ phc_summ1 <- swr_phc_courses |>
   )
 
 headers <- c("Course","CRN","Mode","Cap","Enrollment","Available","XLCap","XLEnrollment","XLAvailable", "WL_actual")
+
 knitr::kable(phc_summ1, 
              booktabs = TRUE, 
-             col.names = headers)
+             col.names = headers,
+             align = c("l", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
+             escape = FALSE
+             ) |>
+  kable_styling(
+    latex_options = c("striped", "hold_position"), font_size = 12) |>
+  column_spec(c(1), width = "1.9cm") |>      
+  column_spec(c(2:10), width = "1.2cm") 
 ```
 
 ```{r PHC students in non-PHC sections}
