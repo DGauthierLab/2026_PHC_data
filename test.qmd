@@ -1,0 +1,26 @@
+---
+title: "R Multi-Page Table"
+format: 
+  pdf:
+    keep-tex: true
+    include-in-header: 
+      text: |
+        \usepackage{pdflscape}
+---
+
+```{r}
+#| label: tbl-r-landscape
+#| tbl-cap: "Multi-page R Table"
+#| echo: false
+#| message: false
+
+library(knitr)
+library(kableExtra)
+
+# Generate a large dataset
+df <- as.data.frame(matrix(runif(300), ncol = 5))
+
+df %>%
+  kbl(booktabs = TRUE, longtable = TRUE) %>% # longtable allows multi-page breaks
+  kable_styling(latex_options = c("repeat_header")) %>% 
+  landscape() # Forces the individual table into landscape layout

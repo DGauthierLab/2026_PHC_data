@@ -1,5 +1,4 @@
 % Options for packages loaded elsewhere
-% Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
@@ -8,22 +7,21 @@
   letterpaper,
   DIV=11,
   numbers=noendperiod]{scrartcl}
-\usepackage{xcolor}
+
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
+  \usepackage{unicode-math}
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
+\ifPDFTeX\else  
+    % xetex/luatex font selection
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -41,6 +39,9 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 % Make \paragraph and \subparagraph free-standing
 \makeatletter
 \ifx\paragraph\undefined\else
@@ -66,8 +67,8 @@
 \makeatother
 
 
-\usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -93,20 +94,6 @@
 \def\fps@figure{htbp}
 \makeatother
 
-
-
-
-
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-
-
-
- 
-
-
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
@@ -128,6 +115,15 @@
 \renewcommand\maketitlehookb{\vspace{-5em}}
  \usepackage{pdflscape}
  \usepackage{xcolor}
+ \usepackage{longtable}
+ \usepackage{array}
+ \usepackage{pdflscape}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\arraystretch}{0.9}
 \KOMAoption{captions}{tableheading}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
@@ -173,9 +169,11 @@
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
+
 \usepackage{bookmark}
+
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
+\urlstyle{same} % disable monospaced font for URLs
 \hypersetup{
   pdftitle={PHC student enrollment report},
   colorlinks=true,
@@ -189,6 +187,7 @@
 \title{PHC student enrollment report}
 \author{}
 \date{2026-06-26}
+
 \begin{document}
 \maketitle
 
@@ -197,11 +196,11 @@
 
 \begin{center}
   \textit{data versions} \\
-  {\large swrbook version 2026-07-14 - salesforce version 2026-07-14}
+  {\large swrbook version 2026-07-21 - salesforce version 2026-07-21}
 \end{center}
 \vspace{-10pt}
 
-\begingroup\fontsize{12}{14}\selectfont
+\begingroup\fontsize{11}{13}\selectfont
 
 \begin{longtable}[t]{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}}
 
@@ -210,59 +209,71 @@
 \tabularnewline
 
 \toprule
-Course & CRN & Mode & Cap & Enrollment & Available & XLCap & XLEnrollment & XLAvailable & WL\_actual\\
+Course & CRN & Mode & Cap & Enroll- ment & Available & XL Cap & XL Enrollment & XL Available & WL actual\\
 \midrule
-\cellcolor{gray!10}{ARTH127A} & \cellcolor{gray!10}{15968} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{2}\\
-ASTP126N & 18363 & LAB & 24 & 2 & 22 & 24 & 23 & 1 & 0\\
+\cellcolor{gray!10}{ARTH127A} & \cellcolor{gray!10}{15968} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{19} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{2}\\
+ASTP126N & 18363 & LAB & 24 & 2 & 22 & 24 & 24 & 0 & 0\\
 \cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{18364} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{109} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
-ASTP126N & 18365 & LAB & 24 & 2 & 22 & 24 & 22 & 2 & 0\\
-\cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{18366} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+ASTP126N & 18365 & LAB & 24 & 2 & 22 & 24 & 23 & 1 & 0\\
+\cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{18366} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{23} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0}\\
 \addlinespace
 ASTP126N & 18367 & LAB & 24 & 2 & 22 & 24 & 24 & 0 & 0\\
-\cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{18368} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{23} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{23} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0}\\
-ASTP127N & 18369 & LAB & 24 & 0 & 24 & 24 & 16 & 8 & 0\\
+\cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{18368} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{23} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{22} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{0}\\
+ASTP127N & 18369 & LAB & 24 & 0 & 24 & 24 & 18 & 6 & 0\\
 \cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{18370} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{22} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
-ASTP127N & 18371 & LAB & 24 & 1 & 23 & 24 & 21 & 3 & 0\\
+ASTP127N & 18371 & LAB & 24 & 1 & 23 & 24 & 20 & 4 & 0\\
 \addlinespace
-\cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{18374} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{108} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{0}\\
+\cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{18374} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{110} & \cellcolor{gray!10}{6} & \cellcolor{gray!10}{0}\\
 ASTP127N & 18375 & LAB & 24 & 1 & 23 & 24 & 24 & 0 & 0\\
-\cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{18377} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{23} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0}\\
-BIOL136N & 15550 & LEC & 7 & 4 & 3 & 200 & 143 & 57 & 0\\
-\cellcolor{gray!10}{BIOL137N} & \cellcolor{gray!10}{19104} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+\cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{18377} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+BIOL136N & 15550 & LEC & 80 & 11 & 69 & 230 & 149 & 81 & 0\\
+\cellcolor{gray!10}{BIOL136N} & \cellcolor{gray!10}{22138} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{50} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{50} & \cellcolor{gray!10}{165} & \cellcolor{gray!10}{59} & \cellcolor{gray!10}{106} & \cellcolor{gray!10}{0}\\
 \addlinespace
-COMM126R & 16389 & LEC & 20 & 20 & 0 & 0 & 0 & 0 & 3\\
-\cellcolor{gray!10}{COMM126R} & \cellcolor{gray!10}{17667} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{1}\\
-ENGL126C & 16641 & LEC & 19 & 19 & 0 & 0 & 0 & 0 & 2\\
-\cellcolor{gray!10}{ENGL126C} & \cellcolor{gray!10}{22082} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{3} & \cellcolor{gray!10}{17} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
-ENGL127L & 11760 & LEC & 20 & 16 & 4 & 25 & 25 & 0 & 2\\
+BIOL137N & 19104 & LAB & 20 & 8 & 12 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{BIOL137N} & \cellcolor{gray!10}{22108} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+BIOL137N & 22109 & LAB & 20 & 0 & 20 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{BIOL137N} & \cellcolor{gray!10}{22110} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+COMM126R & 16389 & LEC & 20 & 20 & 0 & 0 & 0 & 0 & 4\\
 \addlinespace
+\cellcolor{gray!10}{COMM126R} & \cellcolor{gray!10}{17667} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+ENGL126C & 16641 & LEC & 19 & 19 & 0 & 0 & 0 & 0 & 4\\
+\cellcolor{gray!10}{ENGL126C} & \cellcolor{gray!10}{22082} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{9} & \cellcolor{gray!10}{11} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+ENGL127L & 11760 & LEC & 20 & 16 & 4 & 25 & 25 & 0 & 3\\
 \cellcolor{gray!10}{ENGL127L} & \cellcolor{gray!10}{18429} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{19} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
-ENGL228C & 18376 & LEC & 19 & 16 & 3 & 0 & 0 & 0 & 0\\
-\cellcolor{gray!10}{ENGL228C} & \cellcolor{gray!10}{22079} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{35} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{35} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
-HIST127H & 19770 & LEC & 10 & 10 & 0 & 35 & 35 & 0 & 2\\
-\cellcolor{gray!10}{MUSC126A} & \cellcolor{gray!10}{11302} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
 \addlinespace
-PHIL126P & 19212 & LEC & 25 & 20 & 5 & 0 & 0 & 0 & 0\\
-\cellcolor{gray!10}{PHIL227E} & \cellcolor{gray!10}{21103} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{17} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
-PHYS226N & 11299 & LEC & 20 & 7 & 13 & 60 & 59 & 1 & 0\\
+ENGL215L & 18855 & LEC & 25 & 25 & 0 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{ENGL215L} & \cellcolor{gray!10}{18856} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+ENGL215L & 18857 & LEC & 25 & 21 & 4 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{ENGL215L} & \cellcolor{gray!10}{19315} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{35} & \cellcolor{gray!10}{9} & \cellcolor{gray!10}{26} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{1}\\
+ENGL215L & 21407 & LEC & 15 & 15 & 0 & 25 & 15 & 10 & 1\\
+\addlinespace
+\cellcolor{gray!10}{ENGL228C} & \cellcolor{gray!10}{18376} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{19} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+ENGL228C & 22079 & LEC & 35 & 0 & 35 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{HIST127H} & \cellcolor{gray!10}{19770} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{10} & \cellcolor{gray!10}{10} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{35} & \cellcolor{gray!10}{34} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{1}\\
+MUSC126A & 11302 & LEC & 24 & 24 & 0 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{PHIL126P} & \cellcolor{gray!10}{19212} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+\addlinespace
+PHIL126P & 22107 & LEC & 25 & 12 & 13 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{PHIL227E} & \cellcolor{gray!10}{21103} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{22} & \cellcolor{gray!10}{3} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+PHYS226N & 11299 & LEC & 20 & 8 & 12 & 60 & 60 & 0 & 0\\
 \cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{11717} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{31} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{14} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{0}\\
-PHYS226N & 11719 & LAB & 32 & 1 & 31 & 32 & 26 & 6 & 0\\
+PHYS226N & 11719 & LAB & 32 & 1 & 31 & 32 & 25 & 7 & 0\\
 \addlinespace
-\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{13487} & \cellcolor{gray!10}{REC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{13} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{13} & \cellcolor{gray!10}{0}\\
-PHYS226N & 13491 & LAB & 32 & 2 & 30 & 32 & 15 & 17 & 0\\
-\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{13495} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{30} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
-PHYS226N & 13498 & LAB & 32 & 0 & 32 & 32 & 17 & 15 & 0\\
+\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{13487} & \cellcolor{gray!10}{REC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{12} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{12} & \cellcolor{gray!10}{0}\\
+PHYS226N & 13491 & LAB & 32 & 2 & 30 & 32 & 16 & 16 & 0\\
+\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{13495} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{30} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{31} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0}\\
+PHYS226N & 13498 & LAB & 32 & 1 & 31 & 32 & 19 & 13 & 0\\
 \cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{13501} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{31} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{27} & \cellcolor{gray!10}{0}\\
 \addlinespace
 PHYS227N & 10868 & LEC & 55 & 5 & 50 & 55 & 55 & 0 & 0\\
-\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{11457} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0}\\
+\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{11457} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{31} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{0}\\
 PHYS227N & 11721 & LAB & 32 & 4 & 28 & 32 & 29 & 3 & 0\\
 \cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{13489} & \cellcolor{gray!10}{REC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{0}\\
-PHYS227N & 13506 & LAB & 32 & 0 & 32 & 32 & 31 & 1 & 0\\
+PHYS227N & 13506 & LAB & 32 & 0 & 32 & 32 & 30 & 2 & 0\\
 \addlinespace
-\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{13510} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{31} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{14} & \cellcolor{gray!10}{0}\\
-SOC226S & 20976 & LEC & 30 & 25 & 5 & 0 & 0 & 0 & 0\\
-\cellcolor{gray!10}{WGS226S} & \cellcolor{gray!10}{19834} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{3} & \cellcolor{gray!10}{33} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{0}\\
+\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{13510} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{31} & \cellcolor{gray!10}{32} & \cellcolor{gray!10}{19} & \cellcolor{gray!10}{13} & \cellcolor{gray!10}{0}\\
+SOC226S & 20976 & LEC & 30 & 30 & 0 & 0 & 0 & 0 & 0\\
+\cellcolor{gray!10}{WGS226S} & \cellcolor{gray!10}{19834} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{3} & \cellcolor{gray!10}{33} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{0}\\
 \bottomrule
 
 \end{longtable}
@@ -273,49 +284,54 @@ SOC226S & 20976 & LEC & 30 & 25 & 5 & 0 & 0 & 0 & 0\\
 
 \begin{landscape}
 
-\begin{table}[!h]
-\caption{PHC student enrollment in non-PHC courses by subject. Red indicates
-full/nearly full Honors sections. Green italics indicates PHC students
-enrolled in non-PHC courses for which seats in PHC equivalents are
-available}\tabularnewline
+\begingroup\fontsize{11}{13}\selectfont
 
-\centering\begingroup\fontsize{12}{14}\selectfont
+\begin{longtable}{>{\raggedright\arraybackslash}p{2cm}>{\centering\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{2cm}>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedleft\arraybackslash}p{1.5cm}}
+\caption{PHC student enrollment in non-PHC courses by subject}\tabularnewline
 
-\begin{tabular}{>{\raggedright\arraybackslash}p{2cm}>{\centering\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedleft\arraybackslash}p{2cm}>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.5cm}}
 \toprule
-PHC course & PHC course mode & PHC Cap & PHC Enrollment & Open PHC Seats & PHC xl Cap & PHC xl Enrollment & Open xl PHC Seats & PHC waitlist & nonPHC Course & nonPHC mode & PHC in non-PHC course\\
+PHC course & PHC course mode & PHC Cap & PHC Enrollment & PHC xl Cap & PHC xl Enrollment & Open PHC Seats & Open xl PHC Seats & PHC waitlist & nonPHC Course & nonPHC mode & PHC in non-PHC course\\
 \midrule
-\cellcolor{gray!10}{ARTH127A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{ARTH121A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{68}\\
-ASTP126N & LAB & 120 & 7 & 113 & 120 & 116 & \textcolor{red}{\textbf{4}} & 0 & ASTP103N & LAB & \textcolor{green!50!black}{\textit{12}}\\
-\cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{109} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ASTP103N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{12}\\
-ASTP127N & LAB & 120 & 4 & 116 & 120 & 108 & 12 & 0 & ASTP104N & LAB & \textcolor{green!50!black}{\textit{12}}\\
-\cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{108} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ASTP104N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{12}}}\\
-\addlinespace
-BIOL136N & LEC & 7 & 4 & 3 & 200 & 143 & 57 & 0 & BIOL121N & LEC & \textcolor{green!50!black}{\textit{56}}\\
-\cellcolor{gray!10}{BIOL137N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{BIOL122N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{56}\\
-COMM126R & LEC & 40 & 40 & 0 & 0 & 0 & \textcolor{red}{\textbf{0}} & 4 & COMM101R & LEC & 153\\
-\cellcolor{gray!10}{ENGL126C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{39} & \cellcolor{gray!10}{22} & \cellcolor{gray!10}{17} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{ENGL110C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{116}\\
-ENGL127L & LEC & 40 & 35 & 5 & 25 & 25 & \textcolor{red}{\textbf{0}} & 2 & ENGL112L & LEC & 44\\
-\addlinespace
-\cellcolor{gray!10}{ENGL228C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{54} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{38} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ENGL231C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{6}\\
-HIST127H & LEC & 10 & 10 & 0 & 35 & 35 & \textcolor{red}{\textbf{0}} & 2 & HIST102H & LEC & 41\\
-\cellcolor{gray!10}{MUSC126A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{24} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{MUSC264A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{38}\\
-PHIL126P & LEC & 25 & 20 & 5 & 0 & 0 & \textcolor{red}{\textbf{0}} & 0 & PHIL110P & LEC & 32\\
-\cellcolor{gray!10}{PHIL227E} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{25} & \cellcolor{gray!10}{17} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHIL250E} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{5}\\
-\addlinespace
-PHYS226N & LAB & 192 & 7 & 185 & 192 & 109 & 83 & 0 & PHYS231N & LAB & \textcolor{green!50!black}{\textit{7}}\\
-\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{13} & \cellcolor{gray!10}{60} & \cellcolor{gray!10}{59} & \cellcolor{gray!10}{\textcolor{red}{\textbf{1}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS231N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{7}}}\\
-PHYS226N & REC & 20 & 7 & 13 & 20 & 7 & 13 & 0 & PHYS231N & NA & NA\\
-\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{128} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{123} & \cellcolor{gray!10}{128} & \cellcolor{gray!10}{110} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS232N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{12}}}\\
-PHYS227N & LEC & 55 & 5 & 50 & 55 & 55 & \textcolor{red}{\textbf{0}} & 0 & PHYS232N & LEC & 12\\
-\addlinespace
-\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{REC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS232N} & \cellcolor{gray!10}{NA} & \cellcolor{gray!10}{NA}\\
-SOC226S & LEC & 30 & 25 & 5 & 0 & 0 & \textcolor{red}{\textbf{0}} & 0 & SOC201S & LEC & 82\\
-\cellcolor{gray!10}{WGS226S} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{3} & \cellcolor{gray!10}{33} & \cellcolor{gray!10}{15} & \cellcolor{gray!10}{18} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{WGS201S} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{1}}}\\
+\endfirsthead
+\multicolumn{12}{@{}l}{\textit{(continued)}}\\
+\toprule
+PHC course & PHC course mode & PHC Cap & PHC Enrollment & PHC xl Cap & PHC xl Enrollment & Open PHC Seats & Open xl PHC Seats & PHC waitlist & nonPHC Course & nonPHC mode & PHC in non-PHC course\\
+\midrule
+\endhead
+
+\endfoot
 \bottomrule
-\end{tabular}
+\endlastfoot
+\cellcolor{gray!10}{ARTH127A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{19} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{1}}} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{ARTH121A} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{70}\\
+ASTP126N & LAB & 120 & 7 & 120 & 116 & 113 & \textcolor{red}{\textbf{4}} & 0 & ASTP103N & LAB & \textcolor{green!50!black}{\textit{12}}\\
+\cellcolor{gray!10}{ASTP126N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{7} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{109} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ASTP103N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{12}\\
+ASTP127N & LAB & 120 & 4 & 120 & 110 & 116 & 10 & 0 & ASTP104N & LAB & \textcolor{green!50!black}{\textit{12}}\\
+\cellcolor{gray!10}{ASTP127N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{116} & \cellcolor{gray!10}{110} & \cellcolor{gray!10}{16} & \cellcolor{gray!10}{6} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{ASTP104N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{12}}}\\
+\addlinespace
+BIOL136N & LEC & 130 & 11 & 395 & 208 & 119 & 187 & 0 & BIOL121N & LEC & \textcolor{green!50!black}{\textit{60}}\\
+\cellcolor{gray!10}{BIOL137N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{80} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{72} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{BIOL122N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{60}\\
+COMM126R & LEC & 40 & 40 & 0 & 0 & \textcolor{red}{\textbf{0}} & \textcolor{red}{\textbf{0}} & 4 & COMM101R & LEC & 166\\
+\cellcolor{gray!10}{ENGL126C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{39} & \cellcolor{gray!10}{28} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{11} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{4} & \cellcolor{gray!10}{ENGL110C} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{123}\\
+ENGL127L & LEC & 40 & 35 & 25 & 25 & 5 & \textcolor{red}{\textbf{0}} & 3 & ENGL112L & LEC & 41\\
+\addlinespace
+\cellcolor{gray!10}{ENGL215L} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{125} & \cellcolor{gray!10}{95} & \cellcolor{gray!10}{50} & \cellcolor{gray!10}{40} & \cellcolor{gray!10}{30} & \cellcolor{gray!10}{10} & \cellcolor{gray!10}{2} & \cellcolor{gray!10}{} & \cellcolor{gray!10}{NA} & \cellcolor{gray!10}{NA}\\
+ENGL228C & LEC & 54 & 18 & 0 & 0 & 36 & \textcolor{red}{\textbf{0}} & 0 & ENGL231C & LEC & 8\\
+\cellcolor{gray!10}{HIST127H} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{10} & \cellcolor{gray!10}{10} & \cellcolor{gray!10}{35} & \cellcolor{gray!10}{34} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{\textcolor{red}{\textbf{1}}} & \cellcolor{gray!10}{1} & \cellcolor{gray!10}{HIST102H} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{39}}}\\
+MUSC126A & LEC & 24 & 24 & 0 & 0 & \textcolor{red}{\textbf{0}} & \textcolor{red}{\textbf{0}} & 0 & MUSC264A & LEC & 39\\
+\cellcolor{gray!10}{PHIL126P} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{50} & \cellcolor{gray!10}{36} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{14} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHIL110P} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{28}\\
+\addlinespace
+PHIL227E & LEC & 25 & 22 & 0 & 0 & \textcolor{red}{\textbf{3}} & \textcolor{red}{\textbf{0}} & 0 & PHIL250E & LEC & 7\\
+\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{192} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{192} & \cellcolor{gray!10}{110} & \cellcolor{gray!10}{184} & \cellcolor{gray!10}{82} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS231N} & \cellcolor{gray!10}{LAB} & \cellcolor{gray!10}{\textcolor{green!50!black}{\textit{8}}}\\
+PHYS226N & LEC & 20 & 8 & 60 & 60 & 12 & \textcolor{red}{\textbf{0}} & 0 & PHYS231N & LEC & 8\\
+\cellcolor{gray!10}{PHYS226N} & \cellcolor{gray!10}{REC} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{20} & \cellcolor{gray!10}{8} & \cellcolor{gray!10}{12} & \cellcolor{gray!10}{12} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS231N} & \cellcolor{gray!10}{NA} & \cellcolor{gray!10}{NA}\\
+PHYS227N & LAB & 128 & 5 & 128 & 109 & 123 & 19 & 0 & PHYS232N & LAB & \textcolor{green!50!black}{\textit{12}}\\
+\addlinespace
+\cellcolor{gray!10}{PHYS227N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{55} & \cellcolor{gray!10}{5} & \cellcolor{gray!10}{55} & \cellcolor{gray!10}{55} & \cellcolor{gray!10}{50} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{PHYS232N} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{12}\\
+PHYS227N & REC & 20 & 5 & 20 & 5 & 15 & 15 & 0 & PHYS232N & NA & NA\\
+\cellcolor{gray!10}{SOC226S} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{30} & \cellcolor{gray!10}{30} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{\textcolor{red}{\textbf{0}}} & \cellcolor{gray!10}{0} & \cellcolor{gray!10}{SOC201S} & \cellcolor{gray!10}{LEC} & \cellcolor{gray!10}{86}\\
+WGS226S & LEC & 8 & 5 & 33 & 18 & \textcolor{red}{\textbf{3}} & 15 & 0 & WGS201S & LEC & \textcolor{green!50!black}{\textit{1}}\\*
+\end{longtable}
 \endgroup{}
-\end{table}
 
 \end{landscape}
 

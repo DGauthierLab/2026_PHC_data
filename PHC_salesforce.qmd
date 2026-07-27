@@ -14,6 +14,15 @@ format:
         \renewcommand\maketitlehookb{\vspace{-5em}}
          \usepackage{pdflscape}
          \usepackage{xcolor}
+         \usepackage{longtable}
+         \usepackage{array}
+         \usepackage{pdflscape}
+        \usepackage{fancyhdr}
+        \pagestyle{fancy}
+        \fancyhf{}
+        \cfoot{\thepage}
+        \renewcommand{\headrulewidth}{0pt}
+        \renewcommand{\arraystretch}{0.9}
 execute:
   echo: false
   warning: false
@@ -27,12 +36,13 @@ library(kableExtra)
 library(salesforcer)
 library(httpuv)
 library(gt)
+library(readr)
 ```
 ```{r generate file date info for subtitles}
 #find most recent swrbook file and extract date information
-swr_info <- list.files("data", pattern = "swrbook.*\\.xlsx$", full.names = TRUE)
+swr_info <- list.files("data", pattern = "swrbook.*\\.lst$", full.names = TRUE)
 #extract date strings from filenames
-swr_date_strings <- str_extract(swr_info, "\\d{4}[-_\\.]?\\d{2}[-_\\.]?\\d{2}")
+swr_date_strings <- str_extract(swr_info, "\\d{4}-\\d{2}-\\d{2}")
 
 # Replacing underscores with dashes so as.Date reads it uniformly
 swr_clean_dates <- # Standardize all separators to dashes
@@ -82,15 +92,34 @@ sf_auth()
 
 ```{r import swrbook}
 
-swr_raw <- read_excel(swr_latest_file) |>
-  filter(!is.na(SUB)) |>
-  clean_names() |>
-  mutate(ccourse = paste0(sub,course),
+# 1. Keep only lines that contain carets (data rows)
+data_lines <- read_lines(swr_latest_file)[str_detect(read_lines(swr_latest_file), "\\^")]
+
+# 2. Parse those lines into a structured data frame
+swr_raw <- read_delim(
+  file = paste(data_lines, collapse = "\n"),
+  delim = "^",
+  col_names = FALSE,
+  show_col_types = FALSE
+) |>
+  rename(crn = X1,
+         sub = X2,
+         course = X3,
+         name = X4,
+         credits = X5,
+         cap = X6,
+         enrollment = X7,
+         mode = X11,
+         xlist_cap = X23,
+         xlist_enrollment = X24,
+         wl_cap = X29,
+         wl_actual = X30) |>
+  mutate(ccourse = str_remove_all(paste0(sub, course), "\\s+"),
          .after = course) |>
-  rename(mode = x12) |>
-  relocate(xlist_cap, .after = cap) |>
-  relocate(xlist_enrollment, .after = enrollment) |>
-  rename(wl_actual =x31)
+  mutate(across(c(cap, enrollment, xlist_cap, xlist_enrollment, wl_actual), as.numeric))
+         
+
+
 
 ```
 
@@ -120,6 +149,7 @@ phc_raw <- read_excel(phc_latest_file, skip = 12) |>
 #define PHC courses
 phc_courselist <- c("COMM126R",
          "ENGL126C",
+         "ENGL215L",
          "ENGL228C",
          "ENGL127L",
          "ARTH127A",
@@ -146,30 +176,33 @@ phc_courselist <- c("COMM126R",
 swr_phc_courses <- swr_raw |>
   filter(ccourse %in% phc_courselist)
 
-phc_summ1 <- swr_phc_courses |> 
-  # Move 'mode' to group_by so summary calculations remain 1:1
-  group_by(ccourse, crn, mode) |> 
-  summarize(
-    total_cap = sum(cap, na.rm = TRUE),
-    total_enroll = sum(enrollment, na.rm = TRUE),
-    remaining_seats = sum(cap, na.rm = TRUE) - sum(enrollment, na.rm = TRUE),
-    total_xlcap = sum(xlist_cap, na.rm = TRUE),
-    total_xlenroll = sum(xlist_enrollment, na.rm = TRUE),
-    remaining_xlseats = sum(xlist_cap, na.rm = TRUE) - sum(xlist_enrollment, na.rm = TRUE),
-    total_wl_actual = sum(wl_actual, na.rm = TRUE),
-    .groups = "drop"
-  )
+assign(
+  paste0("phc_courses_", gsub("-", "_", swr_latest_filedate)),
+  swr_phc_courses |> 
+    group_by(ccourse, crn, mode) |> 
+    summarize(
+      total_cap = sum(cap, na.rm = TRUE),
+      total_enroll = sum(enrollment, na.rm = TRUE),
+      remaining_seats = sum(cap, na.rm = TRUE) - sum(enrollment, na.rm = TRUE),
+      total_xlcap = sum(xlist_cap, na.rm = TRUE),
+      total_xlenroll = sum(xlist_enrollment, na.rm = TRUE),
+      remaining_xlseats = sum(xlist_cap, na.rm = TRUE) - sum(xlist_enrollment, na.rm = TRUE),
+      total_wl_actual = sum(wl_actual, na.rm = TRUE),
+      .groups = "drop"
+    )
+)
 
-headers <- c("Course","CRN","Mode","Cap","Enrollment","Available","XLCap","XLEnrollment","XLAvailable", "WL_actual")
+headers <- c("Course","CRN","Mode","Cap","Enroll- ment","Available","XL Cap","XL Enrollment","XL Available", "WL actual")
 
-knitr::kable(phc_summ1, 
+knitr::kable(
+  get(paste0("phc_courses_", gsub("-", "_", swr_latest_filedate))),
              booktabs = TRUE, 
              col.names = headers,
              align = c("l", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
              escape = FALSE
              ) |>
   kable_styling(
-    latex_options = c("striped", "hold_position"), font_size = 12) |>
+    latex_options = c("striped", "hold_position"), font_size = 11) |>
   column_spec(c(1), width = "1.9cm") |>      
   column_spec(c(2:10), width = "1.2cm") 
 ```
@@ -185,25 +218,27 @@ phc_nphc_summ1 <- phc_raw |>
     phc_students_enrolled = n()
   )
 
-# headers2<-c("Course","PHC enrollment")
-# knitr::kable(phc_nphc_summ1, 
-#              col.names = headers2)
 ```
 {{< pagebreak >}}
 
 ::: {.landscape}
+:::{.geometry top=0.5in bottom=0.5in left=0.75in right=0.75in}
 ```{r targeted comms}
 #| echo: false
-#| tbl-cap: "PHC student enrollment in non-PHC courses by subject.  Red indicates full/nearly full Honors sections.  Green italics indicates PHC students enrolled in non-PHC courses for which seats in PHC equivalents are available"
+#| tbl-cap: "PHC student enrollment in non-PHC courses by subject"
 
 
-phc_nphc_summ2 <- phc_raw |>
-  filter(!is.na(ccourse)) |>
-  group_by(ccourse,course_type) |>
-  summarize(
-    phc_students_enrolled = n()
-  ) |>
-  mutate(mode = str_extract(course_type, "[A-Z]{3}"))
+assign(
+  paste0("phc_nphc_summ2_", gsub("-", "_", phc_latest_filedate)),
+  phc_raw |> 
+    filter(!is.na(ccourse)) |> 
+    group_by(ccourse, course_type) |> 
+    summarize(
+      phc_students_enrolled = n(),
+      .groups = "drop"
+    ) |> 
+    mutate(mode = str_extract(course_type, "[A-Z]{3}"))
+)
 
 #join tables
 
@@ -217,6 +252,7 @@ course_map <- tibble(
                       "COMM101R",
                       "ENGL110C",
                       "ENGL112L",
+                      "",
                       "ENGL231C",
                       "HIST102H",
                       "MUSC264A",
@@ -234,6 +270,7 @@ course_map <- tibble(
                       "COMM126R",
                       "ENGL126C",
                       "ENGL127L",
+                      "ENGL215L",
                       "ENGL228C",
                       "HIST127H",
                       "MUSC126A",
@@ -246,7 +283,7 @@ course_map <- tibble(
 )
 
 # 2. Join using the crosswalk table
-phc_nphc_cross <- phc_summ1 |>
+phc_nphc_cross <- get(paste0("phc_courses_", gsub("-", "_", swr_latest_filedate))) |>
   group_by(ccourse, mode) |>
   summarize(
     total_cap = sum(total_cap, na.rm = TRUE),
@@ -259,58 +296,74 @@ wl_actual = sum(total_wl_actual, na.rm = TRUE)
            )   |>
   left_join(course_map, 
             by = c("ccourse" = "course_id_right")) |>
-  left_join(phc_nphc_summ2, 
+  left_join(get(paste0("phc_nphc_summ2_", gsub("-", "_", phc_latest_filedate))), 
             by = join_by(course_id_left == ccourse, mode == mode)) |>
   rename(nonPHC_course = course_id_left,
          nonPHC_mode = course_type) 
-  
-phc_nphc_cross_clean <- phc_nphc_cross %>%
-  mutate(nonPHC_mode = str_extract(nonPHC_mode, "[A-Z]{3}")) %>%
-  arrange(ccourse)
 
-library(gt)
+headers3 <- c("PHC course", "PHC course mode", "PHC Cap","PHC Enrollment", "PHC xl Cap","PHC xl Enrollment", "Open PHC Seats", "Open xl PHC Seats", "PHC waitlist", "nonPHC Course", "nonPHC mode","PHC in non-PHC course")
 
-headers3 <- c("PHC course", "PHC course mode", "PHC Cap","PHC Enrollment", "Open PHC Seats","PHC xl Cap","PHC xl Enrollment", "Open xl PHC Seats", "PHC waitlist", "nonPHC Course", "nonPHC mode","PHC in non-PHC course")
-
-phc_nphc_cross_clean <- phc_nphc_cross |>
-  mutate(nonPHC_mode = str_extract(nonPHC_mode, "[A-Z]{3}")) |>
-  arrange(ccourse) |>
+assign(
+  paste0("phc_nphc_cross_clean_", gsub("-", "_", swr_latest_filedate)),
+  phc_nphc_cross |> 
+    mutate(nonPHC_mode = str_extract(nonPHC_mode, "[A-Z]{3}")) |> 
+    arrange(ccourse) |> 
   
   mutate(
     # Create the temporary numeric helper vector first
     remaining_xlseats_numeric = remaining_xlseats,
+    remaining_seats_numeric = remaining_seats,
     # Native Quarto Markdown Span syntax for Red + Bold
 remaining_xlseats = if_else(
       remaining_xlseats_numeric < 5,
       paste0("\\textcolor{red}{\\textbf{", remaining_xlseats_numeric, "}}"),
       as.character(remaining_xlseats_numeric)
     ),
+remaining_seats = if_else(
+      remaining_seats_numeric < 5,
+      paste0("\\textcolor{red}{\\textbf{", remaining_seats_numeric, "}}"),
+      as.character(remaining_seats_numeric)
+    ),
 # 2. Add the dynamic conditional italicization for the final column
    phc_students_enrolled = if_else(
       remaining_xlseats_numeric > 0 & phc_students_enrolled > 0,
       paste0("\\textcolor{green!50!black}{\\textit{", phc_students_enrolled, "}}"),
       as.character(phc_students_enrolled)
-   )
-  ) |> 
+)) |>
   # Remove the helper variable so it doesn't show up in the final table output
-  select(-remaining_xlseats_numeric)
+  select(-c(remaining_xlseats_numeric,remaining_seats_numeric)) |>
+  # rearrange columns
+  relocate(remaining_seats, .before = remaining_xlseats)
+)
+
+#archive joined dataframe
+obj <- paste0("phc_nphc_cross_clean_", gsub("-", "_", swr_latest_filedate))
+
+
+saveRDS(
+  get(obj),
+    file =  file.path("archive", paste0(obj,".rds")
+  ))
 
 knitr::kable(
-  phc_nphc_cross_clean, 
+  get(paste0("phc_nphc_cross_clean_", gsub("-", "_", swr_latest_filedate))),
   col.names = headers3, 
   format = "latex", 
   booktabs = TRUE,
-  align = c("l", "c", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
+  longtable = TRUE,
+  align = c("l", "c", "r", "r", "r", "r", "r", "r", "r", "r", "r","r"),
   escape = FALSE
 ) |>
-  kable_styling(latex_options = c("striped", "hold_position"), font_size = 12) |>
+  kable_styling(latex_options = c("striped", "repeat_header"),
+                font_size = 11
+                
+                )|>
   # 2. Control explicit column widths (adjust cm values to fit your exact data)
   column_spec(c(1,10), width = "2cm") |>      # Text columns get a bit more room
   column_spec(c(2:9), width = "1cm") |>      # Text columns get a bit more room
-  column_spec(c(11,12), width = "1.5cm")    # Modes can be narrow
+  column_spec(c(11,12), width = "1.5cm") 
   
-##| tbl-colwidths: [16,10,10,10,10,10,10,10,8,16,8,14]
 ```
 :::
-
+:::
 {{< pagebreak >}}
