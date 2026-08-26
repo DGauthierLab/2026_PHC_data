@@ -40,9 +40,9 @@ library(readr)
 ```
 ```{r generate file date info for subtitles}
 #find most recent swrbook file and extract date information
-swr_info <- list.files("data", pattern = "swrbook.*\\.lst$", full.names = TRUE)
+swr_info <- list.files("data", pattern = "SWRBOOK3_worksheet_.*\\.xlsx$", full.names = TRUE)
 #extract date strings from filenames
-swr_date_strings <- str_extract(swr_info, "\\d{4}-\\d{2}-\\d{2}")
+swr_date_strings <- str_extract(swr_info, "\\d{4}_\\d{2}_\\d{2}")
 
 # Replacing underscores with dashes so as.Date reads it uniformly
 swr_clean_dates <- # Standardize all separators to dashes
@@ -51,7 +51,7 @@ as.Date(swr_clean_dates, format = "%Y-%m-%d")
 
 #create latest file path and date
 swr_latest_file <- swr_info[which.max(swr_clean_dates)]
-swr_latest_filedate <- str_match(swr_latest_file, ".*([0-9]{4}-[0-9]{2}-[0-9]{2}).*")[2]
+swr_latest_filedate <- str_match(swr_latest_file, ".*([0-9]{4}_[0-9]{2}_[0-9]{2}).*")[2]
 
 #find most recent phc salesforce file and extract date information
 phc_info <- list.files("data", pattern = "^PHC.*\\.xlsx$", full.names = TRUE)
@@ -90,7 +90,28 @@ options(httr_oob_default = TRUE)
 sf_auth()
 ```
 
-```{r import swrbook}
+```{r import swrbook .xlsx}
+swr_raw <- read_excel(swr_latest_file) |>
+  clean_names() |>
+    mutate(ccourse = str_remove_all(paste0(subj, crse), "\\s+"),
+         .after = crse) |>
+  rename(sub = subj,
+         course = crse,
+         name = title,
+         credits = crhrs,
+         cap = enr_max,
+         enrollment = enr_actual,
+         mode = sched_type,
+         xlist_cap = xlst_cap,
+         xlist_enrollment = xlst_enr,
+         wl_cap = w_l_max,
+         wl_actual = w_l_actual) |>
+    mutate(across(c(cap, enrollment, xlist_cap, xlist_enrollment, wl_actual), as.numeric))
+  
+```
+
+```{r import swrbook .lst DEPRECATE}
+#| eval: false
 
 # 1. Keep only lines that contain carets (data rows)
 data_lines <- read_lines(swr_latest_file)[str_detect(read_lines(swr_latest_file), "\\^")]
